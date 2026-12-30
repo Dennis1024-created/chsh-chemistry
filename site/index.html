@@ -266,17 +266,53 @@ snail(x1+24,z0-40,1.2);snail(x1+52,z0-28,.6);
 b(4,8,4,"#4a3b30",x1+24,8,z0-45);add(new T.SphereGeometry(2.6,10,8),"#8a6a3c",x1+24,14.5,z0-45);
 [[-130,-175,11],[-118,-172,6],[20,-105,5],[45,-170,4],[x1+5,z0-32,6],[x1+40,z0-55,5]].forEach(([x,z,r])=>{const m=add(new T.DodecahedronGeometry(r),"#76706a",x,r*.8,z);if(r>9)m.scale.y=1.9});
 const e=document.createElement("span");e.textContent="弘道樓";tag(e,cx+497,128,cz+390)}
-{const[ax,az]=Q(630,318),[bx,bz]=Q(727,392),x0=ax-497,x1=bx-497,z0=az-390,z1=bz-390,w=x1-x0,d=z1-z0,cx=(x0+x1)/2,cz=(z0+z1)/2;
+{const[ax,az]=Q(630,318),[bx,bz]=Q(727,382),x0=ax-497,x1=bx-497,z0=az-390,z1=bz-390,w=x1-x0,d=z1-z0,cx=(x0+x1)/2,cz=(z0+z1)/2;
 add(new T.BoxGeometry(w,75,d),"#e8d3a2",cx,37.5,cz);
 const rf=new T.CylinderGeometry(d/2,d/2,w,32,1,false,0,Math.PI);rf.rotateZ(Math.PI/2);rf.scale(1,48/d,1);add(rf,"#d9d5c0",cx,75,cz);
 const cv=document.createElement("canvas");cv.width=480;cv.height=330;const c=cv.getContext("2d"),r=(col,x,y,u,v)=>{c.fillStyle=col;c.fillRect(x,y,u,v)};
 r("#e8d3a2",0,0,480,330);r("#eeeeea",55,8,425,70);r("#56656c",75,30,310,22);for(let x=75;x<385;x+=13)r("#c9d2d4",x,30,2,22);
 r("#111",165,52,130,24);c.fillStyle="#ffd21f";c.font="bold 20px sans-serif";c.textAlign="center";c.fillText("活動中心",230,71);
 [135,192,270,330].forEach(x=>r("#b9512f",x,80,13,205));r("#f4f4f0",112,168,245,16);
-r("#4b5d66",205,198,65,87);for(let x=205;x<=270;x+=16)r("#c9d2d4",x,198,2,87);r("#6d7f86",75,215,55,45);r("#6d7f86",345,215,75,45);r("#fff",12,225,45,48);r("#fff",430,235,42,45);r("#aaa49a",100,285,275,45);
+r("#4b5d66",205,198,65,87);for(let x=205;x<=270;x+=16)r("#c9d2d4",x,198,2,87);r("#6d7f86",75,215,55,45);r("#6d7f86",345,215,75,45);r("#fff",12,225,45,48);r("#aaa49a",100,285,275,45);
 c.strokeStyle="#222";c.lineWidth=5;c.lineCap="round";c.beginPath();for(let i=0;i<12;i++){const a=i*Math.PI/6;c.moveTo(432+25*Math.sin(a),135-25*Math.cos(a));c.lineTo(432+36*Math.sin(a),135-36*Math.cos(a))}c.moveTo(432,135);c.lineTo(450,128);c.moveTo(432,135);c.lineTo(438,162);c.stroke();
 const f=new T.Mesh(new T.PlaneGeometry(d,75),new T.MeshLambertMaterial({map:new T.CanvasTexture(cv)}));f.position.set(x0-.6,37.5,cz);f.rotation.y=-Math.PI/2;sc.add(f);
-[[z0+5,-1],[z1-5,1]].forEach(([z,s])=>{for(let i=0;i<10;i++){const a=i/9*Math.PI/2,h=4+i*4;add(new T.BoxGeometry(7,h,7),"#cfcac0",x0-4-13*Math.cos(a),h/2,z+s*13*Math.sin(a))}});
+[[z0+5,-1]].forEach(([z,s])=>{for(let i=0;i<10;i++){const a=i/9*Math.PI/2,h=4+i*4;add(new T.BoxGeometry(7,h,7),"#cfcac0",x0-4-13*Math.cos(a),h/2,z+s*13*Math.sin(a))}});
+/* 南面：西段米黃牆、東段白色懸挑帶窗、橘色簷底與柱 */
+{const b=(a,h,c,col,x,y,z)=>add(new T.BoxGeometry(a,h,c),col,x,y,z),CRM="#ecd9ab",ORG="#c4502a",WH="#e4e5e1",RL2="#b9bfc2",GRN="#a7a6a1",sx=x0+38,
+pn=(cw,ch,draw,pw,ph,x,y,z,ry,al)=>{const cv=document.createElement("canvas");cv.width=cw;cv.height=ch;const c=cv.getContext("2d");draw(c,(col,a,q,u,v)=>{c.fillStyle=col;c.fillRect(a,q,u,v)});const m=new T.Mesh(new T.PlaneGeometry(pw,ph),new T.MeshLambertMaterial(al?{map:new T.CanvasTexture(cv),transparent:true,alphaTest:.3,side:T.DoubleSide}:{map:new T.CanvasTexture(cv)}));m.position.set(x,y,z);m.rotation.y=ry;sc.add(m)};
+pn(380,750,(c,r)=>{r(CRM,0,0,380,750);const W=(x,y,u,v,n,m,g)=>{r("#6b665c",x-3,y-3,u+6,v+6);for(let i=0;i<n;i++)for(let k=0;k<m;k++)r(g,x+i*u/n+2,y+k*v/m+2,u/n-4,v/m-4)};W(45,125,190,72,4,2,"#46555b");W(35,250,200,120,4,4,"#56686d");W(30,560,190,120,4,3,"#8fa39d");r("#2a2623",296,345,56,142)},38,75,x0+19,37.5,z1+.5,0);
+b(38,12,7,WH,x0+19,71,z1+3);b(38,.8,6.6,ORG,x0+19,64.8,z1+3);b(6,12,32,WH,x0-3,71,z1-9.5);b(5.6,.8,31.6,ORG,x0-3,64.8,z1-9.5);
+b(x1-sx,43,7,WH,(sx+x1)/2,55.5,z1+3);b(x1-sx,.8,7,ORG,(sx+x1)/2,33.6,z1+3);b(1.2,43,7.2,CRM,sx-.4,55.5,z1+3);
+pn(1160,80,(c,r)=>{r("#5c5a52",0,0,1160,80);for(let i=0;i<58;i++)r(i%3?"#3f4c50":"#5f7074",i*20+3,5,14,70)},x1-sx-3,7,(sx+x1)/2,53,z1+6.8,0);
+pn(1160,330,(c,r)=>{r(CRM,0,0,1160,330);for(let i=0;i<8;i++){r("#6b665c",40+i*142,70,86,100);r("#56686d",44+i*142,74,37,92);r("#56686d",85+i*142,74,37,92)}r("#2d3336",300,120,120,210);r("#2d3336",880,120,120,210)},x1-sx,33,(sx+x1)/2,16.5,z1+.6,0);
+for(let x=sx+8;x<x1;x+=15)b(2.6,33,3,ORG,x,16.5,z1+3.4);
+/* 落水管 */
+b(.8,62,.8,"#e6e2d4",x0+1.4,33,z1+1.2);b(17,.8,.8,"#e6e2d4",x0+10,63,z1+1.6);b(.8,.8,18,"#e6e2d4",x0-1.2,63,z1-8);
+/* 時鐘下題字與校訓看板 */
+pn(520,80,(c)=>{c.fillStyle="#6b6a66";c.textAlign="center";c.font="bold 52px serif";[..."珍惜人生的每一分"].forEach((t,i)=>c.fillText(t,36+i*64,58))},24,3.7,x0-1,31,z0+.9*d,-Math.PI/2,1);
+pn(240,240,(c,r)=>{r("#b8933a",0,0,240,240);r("#eef0ef",8,8,224,224);r("#cdd2d1",8,170,224,62);r("#b4bbb9",90,184,130,26);for(let i=0;i<9;i++)r("#e6e9e8",94+i*14,188,9,16);c.fillStyle="#33383a";c.textAlign="center";c.font="bold 46px serif";["譽","榮","實","誠"].forEach((t,i)=>c.fillText(t,42+i*52,100))},12.5,12.5,x0-1.1,14,z0+.915*d,-Math.PI/2);
+/* 弧形大階梯 */
+{const N=18,P=t=>{const a=t*Math.PI/2;return[x0+1+32*Math.sin(a),z1+1.5+12*Math.cos(a),Math.atan2(12*Math.sin(a),32*Math.cos(a))]},H=26,side=(t,o)=>{const[x,z,a]=P(t);return[x+o*Math.sin(a),z+o*Math.cos(a)]};
+for(let i=0;i<N;i++){const t=(i+.5)/N,[x,z,a]=P(t),y=(i+1)*H/N,l=(27+(i%2))/N*1.45;[[l+.5,1,7.4,GRN,y-.5],[l+.7,3,6.4,CRM,y-2.4]].forEach(([p,q,s,col,yy])=>{b(p,q,s,col,x,yy,z).rotation.y=a});
+[-3.4,3.4].forEach(o=>{const A=side(i/N,o),B=side((i+1)/N,o),ya=i*H/N+6.4,yb=(i+1)*H/N+6.4,L=Math.hypot(B[0]-A[0],B[1]-A[1]),hd=Math.atan2(-(B[1]-A[1]),B[0]-A[0]);const g=new T.BoxGeometry(Math.hypot(L,yb-ya)+.2,.6,.6);g.rotateZ(Math.atan2(yb-ya,L));const m=add(g,"#dfe3e4",(A[0]+B[0])/2,(ya+yb)/2,(A[1]+B[1])/2);m.rotation.y=hd;[.25,.75].forEach(k=>b(.35,6,.35,RL2,A[0]+(B[0]-A[0])*k,ya-3+(yb-ya)*k,A[1]+(B[1]-A[1])*k))})}
+b(8,1,5,GRN,x0+33,H-.5,z1+1)}
+/* 水塔圍籠、圓柏、入口台階 */
+[[sx+4,z1+10],[sx+10,z1+10]].forEach(([x,z])=>add(new T.CylinderGeometry(2.4,2.4,8,14),"#9ea7a8",x,5.4,z));const mesh=(c)=>{c.strokeStyle="#6d8a80";c.lineWidth=1.6;c.beginPath();for(let k=-80;k<200;k+=9){c.moveTo(k,0);c.lineTo(k+80,80);c.moveTo(k+80,0);c.lineTo(k,80)}c.stroke()};pn(160,80,mesh,15,9.5,sx+7,5.8,z1+13.4,0,1);pn(80,80,mesh,7,9.5,sx-.5,5.8,z1+10,Math.PI/2,1);[-.5,7,14.5].forEach(o=>b(.6,10,.6,"#5d7a70",sx+o,5.8,z1+13.4));b(15,.6,.6,"#5d7a70",sx+7,10.6,z1+13.4);
+{const m=add(new T.SphereGeometry(5.6,12,10),"#2f5a30",sx+21,12,z1+10);m.scale.y=1.7;add(new T.CylinderGeometry(1,1.3,6,6),"#5e5040",sx+21,3,z1+10)}
+[34,72].forEach(o=>{for(let i=0;i<4;i++)b(13,1.2,2,"#b3b1aa",sx+o,1.9+i*1.2,z1+13-i*2);[-7.2,7.2].forEach(s=>b(1.6,6,9,"#c0beb7",sx+o+s,3.8,z1+10));b(18,.7,9,"#9aa0a0",sx+o,20,z1+10)});
+/* 水泥步道與庭園 */
+b(x1-x0+20,1.5,z1*-1-119,"#c2beb4",(x0+x1)/2-10,.78,(z1-119)/2);
+const gd=[[244,-119.4],[246,-120.6],[276,-121],[279,-119],[279,-98.8],[270.4,-98.8],[270.4,-114.6],[244,-114.6]],sg=new T.ExtrudeGeometry(new T.Shape(gd.map(([x,z])=>new T.Vector2(x,-z))),{depth:2,bevelEnabled:false});sg.rotateX(-Math.PI/2);add(sg,"#6f8c49",0,.2,0);
+for(let i=0;i<20;i++)add(new T.DodecahedronGeometry(1),"#e0dace",244+i*1.75,2,i?-120.9:-119.5);for(let i=0;i<4;i++)add(new T.DodecahedronGeometry(1),"#e0dace",243.6,2,-119+i*1.4);
+{const s=add(new T.DodecahedronGeometry(3.4),"#6a4338",253,4.6,-117.4);s.scale.set(1.1,1.25,.7);[[259,-117,2.2],[263,-118.4,1.8],[248,-118,1.7],[270,-119,2.4],[275,-117,1.8]].forEach(([x,z,r],i)=>{const m=add(new T.DodecahedronGeometry(r),["#7f7a70","#9aa39f","#b0a184"][i%3],x,2.8,z);m.scale.y=.7})}
+/* 造型松、蘇鐵、小樹 */
+{const x=246.5,z=-117;add(new T.CylinderGeometry(.6,1,13,6),"#4a3b30",x,8,z).rotation.z=.08;[[-3,7,1,3],[3,8.6,-1,3],[-2,11,-1,2.7],[2.4,12.6,1,2.5],[0,15.4,0,2.6]].forEach(([p,y,q,r],i)=>{const m=add(new T.SphereGeometry(r,10,6),i%2?"#3f6b34":"#4f7d3a",x+p,y,z+q);m.scale.y=.38})}
+[[266.5,-118.6,7],[284,-117.6,8],[293,-118.4,7],[302,-117.4,8]].forEach(([x,z,h],n)=>{add(new T.CylinderGeometry(1.1,1.5,h,7),"#5f5140",x,h/2+1,z);for(let k=0;k<12;k++){const g=new T.BoxGeometry(7.5,.3,1.5);g.translate(3.9,0,0);const m=add(g,k%2?"#3e6b35":"#55843f",x,h+1.4,z);m.rotation.set(0,k*.524+n,k%3?-.3:.35)}});
+[[274,-111,5],[275,-104,4.4]].forEach(([x,z,r],i)=>{add(new T.CylinderGeometry(.6,.9,11,6),"#5e5040",x,7,z).rotation.z=.12;[[0,0,0,1],[-2.6,-1.2,1,.7],[2.4,-1,-1,.7]].forEach(([p,q,s,k],j)=>add(new T.SphereGeometry(r*k,9,7),j?"#4a6d40":"#3c5c36",x-.6+p,14+q,z+s))});
+for(let i=0;i<9;i++)add(new T.SphereGeometry(1.6,7,5),i%2?"#5b8a3e":"#3f6d33",256+i*2.3,3,-115.4);
+/* 酒瓶蘭、棗紅瓦迴廊 */
+{const x=x0-8,z=z1-6;add(new T.CylinderGeometry(.8,1.6,13,7),"#6b5a48",x,7,z);for(let k=0;k<14;k++){const g=new T.BoxGeometry(5.4,.25,.9);g.translate(2.7,0,0);const m=add(g,k%2?"#6f9a48":"#557f3a",x,14.5,z);m.rotation.set(0,k*.45,k%2?-.75:-.35)}}
+{const g=new T.CylinderGeometry(.35,1,1,4);g.rotateY(Math.PI/4);g.scale(15,6,z1*-1-101);add(g,"#7c2e3a",355,16,(z1-101)/2);[[347,-117],[363,-117],[347,-104],[363,-104]].forEach(([x,z])=>b(1.4,13,1.4,"#e6e6e2",x,6.5,z))}}
 const e=document.createElement("span");e.textContent="活動中心";tag(e,cx+497,114,cz+390)}
 {const[ax,az]=Q(630,412),[bx,bz]=Q(727,455),x0=ax-497,x1=bx-497,z0=az-390,z1=bz-390,w=x1-x0,cx=(x0+x1)/2,cz=(z0+z1)/2,W="#e9e8e4",GL="#6fa294",RD="#7c2e3a",
 b=(a,h,c,col,x,y,z)=>add(new T.BoxGeometry(a,h,c),col,x,y,z);
@@ -327,7 +363,7 @@ for(let i=0;i<9;i++){const z=PN+3+i*8.8;b(4,3.8,4,"#cbbf9f",PX-3.6,3.5,z);[2.6,3
 /* 北側樓梯塔：玻璃窗、小陽台與瓦簷 */
 {const tx=x0+29,tz=z0-8;b(30,124,16,W,tx,62,tz);b(34,6,20,"#6e3f32",tx,127,tz);const wx=tx-15.3;pn(130,1240,(c,r)=>{tile(c,r,130,1240);const g=(y,v,n,m)=>{r("#d5dadb",18,y,94,v);for(let i=0;i<n;i++)for(let k=0;k<m;k++)r(k?"#5b6f78":"#8496a0",21+i*90/n,y+3+k*(v-3)/m,90/n-3,(v-3)/m-3)};g(520,110,2,2);r("#2f4f4c",38,840,54,46);[930,1030,1130].forEach(y=>g(y,90,4,2))},16,124,wx,62,tz,-Math.PI/2);
 b(10,6,17,W,tx-19,43,tz-2);b(10.4,1,17.4,TG,tx-19,39.8,tz-2);b(10,.5,17,RAIL,tx-19,47.6,tz-2);const q=new T.CylinderGeometry(.62,1,1,4);q.rotateY(Math.PI/4);q.scale(11,5,15);add(q,"#5b4238",tx-19,56,tz-2);[-7,7].forEach(o=>b(1,9,1,W,tx-22,49.5,tz-2+o));
-const rf=new T.CylinderGeometry(.5,1,1,4);rf.rotateY(Math.PI/4);rf.scale(9,4,9);add(rf,"#7c2e3a",x0+8,13,PN+1);[-4,4].forEach(o=>b(1,11,1,W,x0+4,5.5,PN+1+o));[[x0+9,-105,4.6],[x0+7,-110,3.8]].forEach(([x,z,r])=>{add(new T.CylinderGeometry(.6,.9,9,6),"#5e5040",x,8,z);add(new T.SphereGeometry(r,9,7),"#3f5f38",x,14,z)})}}
+}}
 const e=document.createElement("span");e.textContent="中興樓";tag(e,cx+497,142,cz+390)}
 {const[ax,az]=Q(575,465),[bx,bz]=Q(618,592),x0=ax-497,x1=bx-497,z0=az-390,z1=bz-390,w=x1-x0,d=z1-z0,cx=(x0+x1)/2,cz=(z0+z1)/2,BR="#9c4d3b",bw=w*.36;
 add(new T.BoxGeometry(w,86,d*.86),BR,cx,79,z0+d*.43);add(new T.BoxGeometry(w,36,z0+d*.86-40),BR,cx,18,(40+z0+d*.86)/2);add(new T.BoxGeometry(bw,138,bw),BR,x0+bw/2,69,z0+bw/2);
