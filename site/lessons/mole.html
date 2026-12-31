@@ -916,7 +916,7 @@ function drawCertificate() {
   /* 網點接續左邊那張（1/4）的位置 */
   c.fillStyle = 'rgba(255, 42, 133, 0.22)';
   for (let y = 14; y < H; y += 24) for (let x = 26 + 24 * 57 - W; x < W + 4; x += 24) { c.beginPath(); c.arc(x, y, 3.6, 0, 7); c.fill(); }
-  if (logo) { const R = 510, s = R * 2 / .92; c.save(); c.beginPath(); c.moveTo(0, H); c.arc(0, H, R, -Math.PI / 2, 0); c.closePath(); c.clip(); c.drawImage(logo, -s / 2, H - s / 2, s, s); c.restore(); }
+  if (logo) { const R = 650, s = R * 2 / .92; c.save(); c.beginPath(); c.moveTo(0, H); c.arc(0, H, R, -Math.PI / 2, 0); c.closePath(); c.clip(); c.drawImage(logo, -s / 2, H - s / 2, s, s); c.restore(); }
   c.fillStyle = '#00D4FF'; c.fillRect(0, 0, W - 220, 26); c.fillStyle = '#FF2A85'; c.fillRect(W - 220, 0, 220, 26); c.fillStyle = '#A3E635'; c.fillRect(W - 26, 26, 26, H - 26);
   c.strokeStyle = K; c.lineWidth = 8; c.beginPath(); c.moveTo(0, 26); c.lineTo(W - 26, 26); c.lineTo(W - 26, H); c.stroke();
   box(X + 218, 52, 440, 48, '#FF2A85', 5, 6); c.fillStyle = '#fff'; font(900, 22); c.fillText('🧩 CHSH 校徽拼圖｜2/4 右上角（莫耳篇）', X + 232, 84);
