@@ -419,6 +419,30 @@ const P=[[-1.6,12.4,-.4,.6],[-.2,12.5,-.4,.75],[.9,13.6,-.5,.6],[1.2,15.2,-.6,.5
 {const x=-23,z=-163;for(let i=0;i<9;i++){const a=i*.7,r=i?2.3:0;const m=add(new T.SphereGeometry(1.9,8,6),i%2?"#6f7f42":"#566b36",x+r*Math.cos(a),3.2+i%3*1.1,z+r*Math.sin(a));m.scale.y=.85}
 for(let i=0;i<34;i++){const a=i*2.4,h=i/34,r=4.1*Math.sqrt(1-h*h*.8);add(new T.SphereGeometry(.42,6,5),["#f0b9cf","#f7dbe5","#e59dbc"][i%3],x+r*Math.cos(a),2.6+h*4.4,z+r*Math.sin(a))}
 stone(-17.5,2.4,-157,3.6,1.35,.6,1,"#6f675d",.5);stone(-23.5,2,-187,3,1.5,.6,.9,"#7b7166",.2)}}
+/* 弘道樓東北側草坪：校慶三隻銅蝸牛（書包蝸牛、載著球童的大蝸牛、小蝸牛） */
+{const BZ="#5f5148",BD="#4c413a",BL="#74655a",GO="#d9a93c";
+const sn=(X,Z,s,dir,o)=>{const Y=1.1,W=p=>[X+p[0]*s*dir,Y+p[1]*s,Z+(p[2]||0)*s],sph=(p,r,c,sx=1,sy=1,sz=1)=>{const m=add(new T.SphereGeometry(r*s,14,11),c,...W(p));m.scale.set(sx,sy,sz);return m},
+seg=(a,b2,ra,rb,c,n=14)=>cyl(W(a),W(b2),ra*s,rb*s,c,n),chain=(P,c)=>P.forEach((p,i)=>{sph(p,p[3],c);if(i)seg(P[i-1],p,P[i-1][3],p[3],c)}),
+/* 寬扁的環形殼：圓心、半徑、管徑、寬度倍率 */
+ring=(cx,cy,R,t,wd,c,oz=0,ry=1)=>{const N=36,pt=i=>{const a=i/N*Math.PI*2;return[cx+R*Math.cos(a),cy+R*ry*Math.sin(a)]},tr=i=>t*(1+.28*Math.cos(i/N*Math.PI*2-3.9));for(let i=0;i<N;i++){const p=pt(i),q=pt(i+1),d=.12*(q[0]-p[0]),e=.12*(q[1]-p[1]),m=cyl([X+(p[0]-d)*s*dir,Y+(p[1]-e)*s,0],[X+(q[0]+d)*s*dir,Y+(q[1]+e)*s,0],tr(i)*s,tr(i+1)*s,c,14);m.scale.z=wd;m.position.z=Z+oz*s}},
+horn=(b2,e,r)=>{const k=[(b2[0]+e[0])/2-.15,(b2[1]+e[1])/2,(b2[2]+e[2])/2+(e[2]-b2[2])*.22];seg(b2,k,r*1.25,r*.85,GO,9);seg(k,e,r*.85,r*.7,GO,9);sph(k,r*.85,GO);sph(e,r*1.45,GO)};
+o({sph,seg,chain,ring,horn,W,s,X,Y,Z})};
+/* 大蝸牛 */
+sn(108,-115,1,1,({sph,seg,chain,ring,horn,W,Z})=>{ring(-.6,9.2,6.7,1.25,2.1,BZ);chain([[-12.4,4.3,0,.12],[-10.6,2.6,0,.75],[-8.4,1.5,0,1.25],[-4,1,0,1.5],[1,1,0,1.55],[4.6,1.3,0,1.6],[6.9,3,0,1.5],[8.5,5.8,0,1.3],[9.4,8.6,0,1.1],[10,10.8,0,1.15]],BD);[-3.2,.8].forEach(p=>sph([p,1.7,0],2.6,BL,1.5,.42,1.1));
+horn([9.9,11.4,-.5],[8.8,15.6,-1.9],.36);horn([10.3,11.4,.5],[11.6,16.2,1.7],.36);
+/* 殼頂的小蝸牛 */
+ring(-4.2,17.5,1.55,.5,1.7,BL);chain([[-7,15.4,0,.1],[-5.6,15,0,.42],[-3,15.6,0,.5],[-1.9,16.4,0,.46],[-1.4,18.4,0,.4],[-1.5,19.2,0,.42]],BZ);horn([-1.6,19.4,-.1],[-2,20.7,-.5],.14);horn([-1.4,19.4,.1],[-.9,20.8,.5],.14);
+/* 球童 */
+{const p=2.2,z=-2.5;sph([p,5.6,z],1.75,BD,1,1.25,.8);sph([p,6.9,z],1.6,BD,1.05,.7,.75);seg([p,7.4,z],[p,8.5,z],.55,.5,GO,9);sph([p,9.4,z],1.15,BZ,1,1.1,1);sph([p,9.35,z-.35],1,GO,.85,.9,.85);sph([p,10,z+.05],1.22,BD,1,.62,1);seg([p-.55,10.05,z-1],[p+.55,10.05,z-1],.24,.24,BD,7);sph([p-.35,9.45,z-1.15],.13,BD);sph([p+.35,9.45,z-1.15],.13,BD);
+[-1,1].forEach(k=>{const a=[p+k*1.6,7,z],e=[p+k*1.9,5.2,z-.5],h=[p+k*.6,4.7,z-1.7];seg(a,e,.6,.5,BZ,9);sph(a,.62,BZ);sph(e,.5,BZ);seg(e,h,.48,.4,BZ,9);const q=[p+k*.8,3.9,z-.2],n=[p+k*.8,3.7,z-2.3],f=[p+k*.7,.8,z-2.4];seg(q,n,.85,.75,BZ,9);sph(n,.76,BZ);seg(n,f,.7,.5,BZ,9);sph([f[0],.4,f[2]-.5],.62,BD,.9,.6,1.5)});sph([p+.9,5.1,z-1.9],.75,GO);
+const cv=document.createElement("canvas");cv.width=cv.height=64;const c=cv.getContext("2d");c.fillStyle="#e3b64a";c.font="bold 46px serif";c.textAlign="center";c.fillText("80",32,48);const f=new T.Mesh(new T.PlaneGeometry(2.2,2.2),new T.MeshLambertMaterial({map:new T.CanvasTexture(cv),transparent:true,alphaTest:.3}));const[a,h]=W([p,6.6,0]);f.position.set(a,h,Z+z-1.5);f.rotation.y=Math.PI;sc.add(f)}});
+/* 背書包的蝸牛 */
+sn(86,-118.4,.82,1,({sph,seg,chain,ring,horn,W,s})=>{ring(-1,5.9,4.2,1.25,2,BZ,0,.92);chain([[-9.6,1.9,0,.1],[-7.6,1.2,0,.6],[-4.6,.9,0,1.05],[0,.8,0,1.25],[3.4,1.1,0,1.3],[5.2,2.8,0,1.2],[6.7,5.4,0,.98],[7.6,7.6,0,.95]],BD);horn([7.3,8.2,-.4],[6,12,-1.3],.34);horn([7.9,8.2,.4],[9.4,12,1.4],.34);
+seg([3.6,5.4,-1],[5.4,2.9,-1.9],.3,.3,BL,7);seg([6.8,4.4,-.9],[6,2.9,-1.9],.3,.3,BL,7);const[x,y,z]=W([5.2,1.9,-2.3]),m=bq(4*s,3*s,1.3*s,"#3f4650",x,y,z);m.rotation.z=-.08;bq(4.15*s,1.1*s,1.45*s,"#4b535e",x,y+1*s,z).rotation.z=-.08;const e=add(new T.CylinderGeometry(.72*s,.72*s,.12,18),"#c9b98a",x,y-.35*s,z-.72*s);e.rotation.x=Math.PI/2;const g=add(new T.CylinderGeometry(.5*s,.5*s,.14,18),"#3f4650",x,y-.35*s,z-.74*s);g.rotation.x=Math.PI/2});
+/* 小蝸牛：頭朝西，與大蝸牛相望 */
+sn(131,-117.6,.8,-1,({sph,chain,ring,horn})=>{ring(-.8,5.4,3.5,1.45,2,BZ,.5);ring(-.4,4.9,2.6,.8,1.7,BL,-2.2);chain([[-7.6,2.6,0,.1],[-6,1.5,0,.6],[-3.4,.9,0,1.1],[.8,.8,0,1.3],[3.6,1.4,0,1.25],[5.4,3.4,0,1.05],[6.6,5.8,0,.92],[7,7.4,0,.9]],BD);horn([6.7,8,-.4],[6.6,11,-1.6],.34);horn([7.1,8,.4],[7.4,11.2,1.6],.34)});
+/* 石墩解說牌 */
+{const x=75.5,z=-119;add(new T.CylinderGeometry(2.3,2,2.2,10),"#8f6a48",x,1.9,z);add(new T.CylinderGeometry(2.4,2.4,.35,9),"#a9aaa6",x,3.1,z);bq(2.8,.1,2,"#39404a",x,3.34,z).rotation.y=.2;for(let i=0;i<3;i++)bq(2,.03,.12,"#c9ced2",x,3.42,z-.5+i*.45).rotation.y=.2}}
 /* 南側綠帶：大樹、疏枝小樹與灌木 */
 cyl([-128,1,-117],[-126,13,-117],1.7,1.3,"#6b5a48");[[-134,20,-3],[-119,21,2],[-126,24,3],[-128,22,-5]].forEach(([x,y,q])=>cyl([-126,12.6,-117],[x,y,-117+q],1,.6,"#6b5a48"));[[-126,29,0,10],[-135,25,-2,7],[-117,26,2,7.4],[-127,24,6,6],[-126,26,-6,6.4]].forEach(([x,y,q,r],i)=>{const m=add(new T.SphereGeometry(r,11,8),i%2?"#3d7038":"#4a7f42",x,y,-117+q);m.scale.y=.75});
 cyl([-84,1,-118],[-85,10,-118],.8,.6,"#7a6a58");[[-90,18,-1],[-81,19,1],[-85,21,2],[-87,16,3]].forEach(([x,y,q],i)=>{cyl([-85,9.6,-118],[x,y,-118+q],.5,.3,"#7a6a58");const m=add(new T.SphereGeometry(2.8,7,5),i%2?"#7f8f4a":"#6b8048",x,y+.6,-118+q);m.scale.y=.6});
@@ -432,8 +456,8 @@ for(let i=0;i<13;i++){const m=add(new T.SphereGeometry(2+i%3*.9,8,6),["#3f6a34",
 [[30,yz(81),6,14],[60,yz(33),6,15],[112,yz(36),6,14]].forEach(([x,z,r,h],i)=>{add(new T.CylinderGeometry(.8,1.3,h,6),"#6b5a48",x,h/2,z);[[0,0],[r*.7,-2],[-r*.7,-1]].forEach(([p,q],j)=>{const m=add(new T.SphereGeometry(r*(j?.7:1),9,7),j?"#4c7d3a":"#3f6f32",x+p,h+q,z);m.scale.y=.7})});
 [[30,35],[46,40],[88,33],[126,40]].forEach(([x,q],i)=>{const z=yz(q);add(new T.SphereGeometry(3.6+i%3,9,7),i%2?"#4f7d38":"#5d8c40",x,3,z);add(new T.SphereGeometry(2.6,8,6),"#476f35",x+6,2.3,z+3);rock(x-6,z+3,3.2,i);rock(x+3,z+6,2.3,i+1)});
 [[66,-84],[78,-88],[92,-83],[104,-90],[116,-86]].forEach(([x,z],i)=>{add(new T.SphereGeometry(4+i%2*1.5,9,7),i%2?"#3f6b30":"#527f3a",x,6,z)})}
-b(4,8,4,"#4a3b30",x1+24,8,z0-45);add(new T.SphereGeometry(2.6,10,8),"#8a6a3c",x1+24,14.5,z0-45);
-[[45,-170,4],[x1+5,z0-32,6],[x1+40,z0-55,5]].forEach(([x,z,r])=>{const m=add(new T.DodecahedronGeometry(r),"#76706a",x,r*.8,z);if(r>9)m.scale.y=1.9});
+
+[[45,-170,4],[x1+40,z0-55,5]].forEach(([x,z,r])=>{const m=add(new T.DodecahedronGeometry(r),"#76706a",x,r*.8,z);if(r>9)m.scale.y=1.9});
 const e=document.createElement("span");e.textContent="弘道樓";tag(e,cx+497,128,cz+390)}
 {const[ax,az]=Q(630,318),[bx,bz]=Q(727,382),x0=ax-497,x1=bx-497,z0=az-390,z1=bz-390,w=x1-x0,d=z1-z0,cx=(x0+x1)/2,cz=(z0+z1)/2;
 add(new T.BoxGeometry(w,75,d),"#e8d3a2",cx,37.5,cz);
