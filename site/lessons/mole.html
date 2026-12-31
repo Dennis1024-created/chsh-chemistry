@@ -345,7 +345,7 @@
         </div>
 
         <!-- 漫畫對話氣泡框：即時回饋與詳細解析 -->
-        <div id="quiz-feedback-box" class="hidden speech-bubble p-5 space-y-3 animate-comic-pop mt-4">
+        <div id="quiz-feedback-box" class="hidden speech-bubble p-5 space-y-3 mt-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div id="quiz-feedback-title" class="text-xl font-black flex items-center gap-2"></div>
             <div id="quiz-feedback-answer" class="chem-formula text-lg font-black px-3 py-1 rounded-xl bg-pop-yellow border-2 border-pop-ink text-pop-ink"></div>
@@ -945,6 +945,6 @@ loadState(); renderSoundIcon(); renderHome();
 { const im = new Image(); im.onload = () => { logo = im; document.querySelectorAll('[data-logo]').forEach(e => e.src = LOGO); if (!$('view-certificate').classList.contains('hidden')) renderCertificateView(); }; im.src = LOGO; }
 
 </script>
-<div style="max-width:300px;margin:0 auto 16px;background:#fff;color:#111;border:3px solid #111;border-radius:12px;padding:6px;text-align:center"><p id="hits" style="text-align:center;color:#536c79">瀏覽次數：讀取中</p><script>fetch("/api/count?id=mole",{method:"POST",cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(c=>document.getElementById("hits").textContent="本檔瀏覽次數："+c.mole).catch(()=>document.getElementById("hits").textContent="瀏覽計數暫時無法使用")</script></div>
+<div style="max-width:300px;margin:0 auto 16px;background:#fff;color:#111;border:3px solid #111;border-radius:12px;padding:6px;text-align:center"><p id="hits" style="text-align:center;color:#536c79">瀏覽次數：讀取中</p><script>fetch("../count.php?id=mole",{method:"POST",cache:"no-store"}).then(r=>r.json()).then(c=>document.getElementById("hits").textContent="本檔瀏覽次數："+c.mole).catch(()=>document.getElementById("hits").textContent="瀏覽計數需放在支援 PHP 的網站上")</script></div>
 </body>
 </html>
