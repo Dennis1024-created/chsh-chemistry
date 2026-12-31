@@ -287,6 +287,39 @@ for(let i=0;i<13;i++)b(8.6,1.2,1.1,i%2?"#a79f8c":"#b8b09b",-105.6,3.9+i*.95,z0+1
 {const m=add(new T.CylinderGeometry(1.2,.7,5,12),"#e0708f",-94.6,6.2,-74);m.rotation.y=0}
 /* 台階西側矮牆、盆栽、落水管 */
 wall([-114,-81.5],[-114,-94],2.6,0,8,1);[[-86,"#7a3a4c"],[-88.6,"#5f8f45"],[-91,"#4b7d3a"]].forEach(([z,q])=>{add(new T.CylinderGeometry(.9,.6,1.4,9),"#b5583c",-114,9,z);add(new T.SphereGeometry(1.3,7,5),q,-114,10.6,z)});b(1,90,1,"#b9c0c6",-112.4,48,z0-11.6);b(5,1,1,"#b9c0c6",-114.6,17,z0-12);
+/* 北面東側：穿堂旁的紅磚平台、無障礙坡道、採光井與電梯旁冷氣 */
+{const P=[12,-80],Q=[27,-94],R=[30,-94],L=Math.hypot(15,14),an=Math.atan2(14,15),d=[15/L,-14/L],n=[d[1],-d[0]],ST="#d3d9dc",BK="#a4513f",
+O=[P[0]+n[0]*7.4,P[1]+n[1]*7.4],at=(u,w)=>[O[0]+d[0]*u-n[0]*w,O[1]+d[1]*u-n[1]*w],ry=u=>2.6-u/L*2.4,
+rod=(p,q,r,c)=>{const e=[q[0]-p[0],q[1]-p[1],q[2]-p[2]],l=Math.hypot(...e),g=new T.CylinderGeometry(r,r,l,8);g.rotateZ(-Math.acos(Math.max(-1,Math.min(1,e[1]/l))));g.rotateY(-Math.atan2(e[2],e[0]));add(g,c||ST,(p[0]+q[0])/2,(p[1]+q[1])/2,(p[2]+q[2])/2)},
+slab=(A,h,c,y=0)=>{const g=new T.ExtrudeGeometry(new T.Shape(A.map(([x,z])=>new T.Vector2(x,-z))),{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);add(g,c,0,y,0)},
+slope=(w,D,o,c,u0=0,u1=L)=>{const g=new T.ExtrudeGeometry(new T.Shape([[u0,0],[u1,0],[u1,ry(u1)+o],[u0,ry(u0)+o]].map(p=>new T.Vector2(...p))),{depth:D,bevelEnabled:false});g.rotateY(an);const[x,z]=at(0,w);add(g,c,x,0,z)};
+/* 平台與磚縫 */
+slab([[-7,-70.5],[12,-70.5],[12,-80],O,[2,-81],[2,-77],[-7,-77]],2.6,BK);slab([[2,-80],O,[O[0]+1,O[1]-3],[2,-88]],1.7,"#9c4b3a");slab([[2,-86],[O[0]+1,O[1]-3],[O[0]+4,O[1]-7],[2,-93]],.8,"#a4513f");
+for(let z=-79;z<-71;z+=1.6)b(z<-76.5?9:17,.05,.14,"#c98d7b",z<-76.5?7:3,2.64,z);for(let x=-4;x<12;x+=3.2)b(.14,.05,x<2?5:8.6,"#c98d7b",x,2.64,x<2?-73.6:-75.4);
+/* 洗石子坡道 */
+slope(0,7,0,"#c9c5bb");slope(.9,5.2,.08,"#85837d",2.4,L-1.2);
+/* 外側不鏽鋼扶手 */
+{const a=u=>at(u,.45),v=(u,h)=>{const[x,z]=a(u);return[x,ry(u)+h,z]};rod(v(0,4.9),v(L,4.9),.3);rod(v(0,3.4),v(L,3.4),.26);[2.3,1.3].forEach(h=>rod(v(1.4,h),v(L-.6,h),.14));
+for(let i=0;i<5;i++){const u=1.4+i*(L-2)/4;rod(v(u,0),v(u,4.9),.26,"#aeb6ba");const[x,z]=a(u);add(new T.CylinderGeometry(.55,.55,.2,12),ST,x,ry(u)+.15,z)}
+[[0,L]].flat().forEach((u,i)=>{const s=i?1:-1;let q=v(u,4.9);for(let k=1;k<=6;k++){const t=k*Math.PI/6,p=v(u+s*.75*Math.sin(t),4.15+.75*Math.cos(t));p[1]=ry(u)+4.15+.75*Math.cos(t);rod(q,p,.28);q=p}})}
+/* 採光井磁磚矮牆與牆上扶手 */
+wall(P,Q,1.4,0,8.4,1);wall(Q,R,1.4,0,8.4,1);wall(R,[30,-79],1.4,0,8.4,1);wall([12,-71],P,1.4,0,8.4,1);
+{const v=u=>{const[x,z]=at(u,6.1);return[x,ry(u)+3.9,z]};rod(v(.8),v(L-.4),.26);for(let i=0;i<5;i++){const u=1.6+i*(L-3)/4,[x,z]=at(u,6.7),p=v(u);rod([p[0],p[1]-.2,p[2]],[x,p[1]-.7,z],.16);add(new T.SphereGeometry(.34,8,6),ST,x,p[1]-.7,z)}}
+/* 轉角圓弧扶手 */
+rod([12,10.3,-72],[12,10.3,-78.6],.32,"#8a7a6a");rod([12,10.3,-78.6],[12,9.9,-79.8],.32);rod([12,9.9,-79.8],[12,8.4,-80.2],.32);rod([12,8.4,-73],[12,10.3,-73],.24,"#8a7a6a");b(.7,2,1.6,"#b7ad98",10.9,6.4,-73.4);
+/* 井底、安全網與角落雜草 */
+slab([[12.6,-71.5],[12.6,-79.6],[27.2,-93.2],[29.4,-93.2],[29.4,-71.5]],.4,"#3d3f3d",.1);
+{const V=[],F=(u,v)=>{const x=12.8+u*16.4,zn=x<27?-80-(x-12)*.933+.9:-93.1;return[x,6.6-3.4*Math.sin(Math.PI*u)*Math.sin(Math.PI*v),-73.2+v*(zn+73.2)]},sg=(p,q,w)=>{const l=Math.hypot(q[0]-p[0],q[2]-p[2])||1,a=-(q[2]-p[2])/l*w,c=(q[0]-p[0])/l*w;V.push(p[0]-a,p[1],p[2]-c,q[0]-a,q[1],q[2]-c,q[0]+a,q[1],q[2]+c,p[0]-a,p[1],p[2]-c,q[0]+a,q[1],q[2]+c,p[0]+a,p[1],p[2]+c)};
+const N=15,M=16;for(let i=0;i<N;i++)for(let j=0;j<M;j++)(i+j)%2?sg(F(i/N,j/M),F((i+1)/N,(j+1)/M),.09):sg(F(i/N,(j+1)/M),F((i+1)/N,j/M),.09);for(const u of[.02,.2,.4,.6,.8,.98])for(let j=0;j<M;j++)sg(F(u,j/M),F(u,(j+1)/M),.17);
+const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(V,3));g.computeVertexNormals();sc.add(new T.Mesh(g,new T.MeshBasicMaterial({color:"#dfe5e6",side:T.DoubleSide})))}
+[[14.4,-79.4,1.1],[15.6,-80.6,.9],[14,-78,.8]].forEach(([x,z,r],i)=>add(new T.SphereGeometry(r,7,5),i%2?"#6f8f45":"#567a38",x,8.2,z));
+/* 一樓磁磚牆、鐵網窗、鐵捲門 */
+face(296,130,gw(296),37,15.4,31,7.8,z0-1.4,Math.PI);b(36,1.2,2.6,"#cdbf9e",31,3.6,z0-2.4);
+face(130,130,(c,r)=>{tl(c,r,130,130);r("#8a877f",20,30,84,100);for(let y=32;y<130;y+=4){r("#b3b1aa",22,y,80,2.4)}r("#3a3834",20,18,84,12)},15.2,12.8,5.2,9,z0-1.4,Math.PI);
+for(const x of[14,23.5,32,40.5])b(1,14.6,1,"#cbbd9c",x,8,z0-2);
+/* 冷氣室外機、白色水桶與管線 */
+b(3,5,6,"#eceeea",28,8.4,-75.5);{const m=add(new T.CylinderGeometry(1.8,1.8,.3,18),"#4b5052",26.4,8.5,-75);m.rotation.z=Math.PI/2;const q=add(new T.CylinderGeometry(.6,.6,.4,12),"#d5d8d6",26.3,8.5,-75);q.rotation.z=Math.PI/2}
+b(4,.5,12,"#8f9698",28,5.7,-77.6);add(new T.CylinderGeometry(1.9,1.7,4,16),"#f1f2ef",28,7.9,-81);b(.6,9,.6,"#6b675f",24.6,11,z0-2.2);b(.6,.6,8,"#b7b5ab",24.6,15,z0-5)}
 /* 西側量體：北面、切角、西面 */
 {const wx=ex2-x0-13,wn=x0+13+wx/2,zw=(z0+2+z1-12)/2,dw=z1-12-z0-2,
 wd=(c,r,x,y,u,v,n,m,g,fr)=>{r(fr||"#6d695f",x-3,y-3,u+6,v+6);for(let i=0;i<n;i++)for(let k=0;k<m;k++)r(g[(i+k)%g.length],x+i*u/n+1.5,y+k*v/m+1.5,u/n-3,v/m-3)},
@@ -339,8 +372,6 @@ face(400,360,(c,r)=>{r("#2c3a38",0,0,400,360);r(s>0?"#c98f63":"#b98a68",26,22,34
 poly([[g-31,z0-9],[g-25,z0-15],[g+25,z0-15],[g+31,z0-9]],H2-.6,8.4,TL);b(50,.6,.6,"#dfe3e4",g,41.2,z0-14.4);[[sxN,g-31],[g+31,ex]].forEach(([p,q])=>{for(let i=1;i<6;i++)b(q-p,.6,.6,"#dfe3e4",(p+q)/2,i*15.8+9.3,z0-9)});b(62,.6,.6,"#dfe3e4",g,3*15.8+9.3,z0-9);
 /* 頂樓外凸量體與橫窗 */
 b(58,28,20,TL,g,90,z0-9);face(520,250,(c,r)=>{r(TL,0,0,520,250);for(let y=0;y<250;y+=7)r("#c3b9a6",0,y,520,1);for(let x=0;x<520;x+=9)r("#cbc2b0",x,0,1,250);r("#b9b0a0",0,0,14,250);r("#b9b0a0",506,0,14,250);r("#8b8f8c",16,92,488,84);for(let i=0;i<8;i++){const x=19+i*60.5;r("#a9bcc4",x,95,56,16);r("#3f4b48",x,114,56,40);r("#7f959c",x,157,56,16)}},58,28,g,90,z0-19.2,Math.PI);b(.5,16,.5,"#8d9294",g-4,111,z0-6);
-/* 花台、無障礙坡道扶手 */
-b(28,3,5,TL,g+47,1.5,z0-12).rotation.z=.06;[4.5,7.5].forEach(y=>b(30,.6,.6,"#cfd5d8",g+47,y,z0-14.6));for(let i=0;i<5;i++)b(.6,7.5,.6,"#cfd5d8",g+33+i*7,3.8,z0-14.6);
 }
 /* 頂樓外凸量體的斜屋面、煙囪柱與鏤空框架 */
 {const g=X(.46),wd=(pts,l,x,col)=>{const q=new T.ExtrudeGeometry(new T.Shape(pts.map(([z,y])=>new T.Vector2(-z,y))),{depth:l,bevelEnabled:false});q.rotateY(Math.PI/2);return add(q,col,x-l/2,0,0)};
@@ -406,7 +437,7 @@ for(let i=0;i<13;i++){const m=add(new T.SphereGeometry(2+i%3*.9,8,6),["#3f6a34",
 [[30,35],[46,40],[88,33],[126,40]].forEach(([x,q],i)=>{const z=yz(q);add(new T.SphereGeometry(3.6+i%3,9,7),i%2?"#4f7d38":"#5d8c40",x,3,z);add(new T.SphereGeometry(2.6,8,6),"#476f35",x+6,2.3,z+3);rock(x-6,z+3,3.2,i);rock(x+3,z+6,2.3,i+1)});
 [[66,-84],[78,-88],[92,-83],[104,-90],[116,-86]].forEach(([x,z],i)=>{add(new T.SphereGeometry(4+i%2*1.5,9,7),i%2?"#3f6b30":"#527f3a",x,6,z)})}
 b(4,8,4,"#4a3b30",x1+24,8,z0-45);add(new T.SphereGeometry(2.6,10,8),"#8a6a3c",x1+24,14.5,z0-45);
-[[20,-105,5],[45,-170,4],[x1+5,z0-32,6],[x1+40,z0-55,5]].forEach(([x,z,r])=>{const m=add(new T.DodecahedronGeometry(r),"#76706a",x,r*.8,z);if(r>9)m.scale.y=1.9});
+[[45,-170,4],[x1+5,z0-32,6],[x1+40,z0-55,5]].forEach(([x,z,r])=>{const m=add(new T.DodecahedronGeometry(r),"#76706a",x,r*.8,z);if(r>9)m.scale.y=1.9});
 const e=document.createElement("span");e.textContent="弘道樓";tag(e,cx+497,128,cz+390)}
 {const[ax,az]=Q(630,318),[bx,bz]=Q(727,382),x0=ax-497,x1=bx-497,z0=az-390,z1=bz-390,w=x1-x0,d=z1-z0,cx=(x0+x1)/2,cz=(z0+z1)/2;
 add(new T.BoxGeometry(w,75,d),"#e8d3a2",cx,37.5,cz);
