@@ -1,6 +1,6 @@
 import { getStore } from "@netlify/blobs";
 
-const IDS = ["site", "110", "111", "112", "113", "114", "115", "ec"];
+const IDS = ["site", "110", "111", "112", "113", "114", "115", "ec", "pt"];
 
 // 每次瀏覽寫入一筆獨立紀錄，多人同時開啟也不會互相覆蓋
 export default async (req) => {
