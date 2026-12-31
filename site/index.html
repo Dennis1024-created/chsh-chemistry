@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>彰中化學探索島</title>
-<meta name="claude:search" content="彰化高中校園立體地圖形式的化學教學網站。點選分區，小人走到該處；高一新生專區有化學式、莫耳與化學計量、原子構造與週期表闖關教材，高二課程分上下學期，上學期有電子組態、週期性質、離子鍵、共價鍵與 VSEPR、金屬鍵、分子間作用力六份互動闖關教材，學測精選試題攻略列出 110 到 115 年題目，其他分區資料準備中。">
+<meta name="claude:search" content="彰化高中校園立體地圖形式的化學教學網站。點選分區，小人走到該處；高一新生專區有化學式、莫耳與化學計量、原子構造與週期表、物質的分類與分離闖關教材，高二課程分上下學期，上學期有電子組態、週期性質、離子鍵、共價鍵與 VSEPR、金屬鍵、分子間作用力六份互動闖關教材，學測精選試題攻略列出 110 到 115 年題目，其他分區資料準備中。">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef4f5;--card:#fff;--ink:#17333b;--sub:#4d666d;--brick:#a84632;--hill:#4f7a52;--line:#c5d6d9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1367,7 +1367,7 @@ const LIST={gsat:[115,114,113,112,111,110].map(y=>[y,`${y} 學科能力化學科
 function list(box,k){const ul=document.createElement("ul");LIST[k].forEach(([id,name,file])=>{const li=document.createElement("li");if(LOCAL){const a=document.createElement("a");a.href="files/"+file;a.target="_blank";a.textContent=name;li.append(a);const h=document.createElement("small");h.dataset.y=id;li.append(h)}else li.textContent=name;ul.append(li)});box.append(ul);if(LOCAL)hits(ul);if(!LOCAL){const p=document.createElement("p");p.textContent=k==="gsat"?"題目檔案請開啟下載的完整版使用。":"教材檔案請開啟下載的完整版使用。";box.append(p)}}
 (async()=>{if(!window.claude)return;const db=await claude.use("db"),user=await claude.use("user");if(!db||!user)return;const ref=db.doc("views/"+await user.id()),snap=await ref.get();if(snap.exists||!snap.metadata.fromCache)await ref.set({n:(snap.exists?snap.data().n:0)+1});db.collection("views").onSnapshot(q=>{const e=$("count");e.textContent="累計瀏覽次數："+q.docs.reduce((t,d)=>t+(Number(d.data().n)||0),0)})})().catch(()=>{});
 /* 高二課程互動教材：檔案在 lessons/，網址加 #代號 可直接開啟 */
-const LES={formula:["💥 化學式全制霸","國中到高中 38 個必考化學式、俗名口訣、拼組挑戰"],mole:["⚖️ 莫耳全制霸","莫耳換算、平衡係數、限量試劑與產率，附三個互動實驗台"],atom:["🪐 原子與週期表全制霸","原子模型、同位素、電子排列與週期表，附四個互動實驗台"],electron:["⚛️ 電子組態全制霸","軌域填電子、遞建原理、洪德定則、Cr / Cu 例外"],periodic:["📈 週期性質全制霸","原子半徑、離子半徑、游離能、電負度"],ionic:["🧂 離子鍵全制霸","電子轉移、晶格能、晶體結構、導電與脆性"],covalent:["🧊 共價鍵全制霸","路易斯結構、VSEPR 分子形狀、混成、分子極性"],metallic:["⚙️ 金屬鍵全制霸","電子海、晶體堆積、合金、四大晶體分類"],imf:["💧 分子間作用力全制霸","凡得瓦力、氫鍵、沸點比較、相似相溶"]};
+const LES={formula:["💥 化學式全制霸","國中到高中 38 個必考化學式、俗名口訣、拼組挑戰"],mole:["⚖️ 莫耳全制霸","莫耳換算、平衡係數、限量試劑與產率，附三個互動實驗台"],atom:["🪐 原子與週期表全制霸","原子模型、同位素、電子排列與週期表，附四個互動實驗台"],matter:["⚗️ 物質全制霸","物質分類、性質與變化、分離方法，附四個互動實驗台"],electron:["⚛️ 電子組態全制霸","軌域填電子、遞建原理、洪德定則、Cr / Cu 例外"],periodic:["📈 週期性質全制霸","原子半徑、離子半徑、游離能、電負度"],ionic:["🧂 離子鍵全制霸","電子轉移、晶格能、晶體結構、導電與脆性"],covalent:["🧊 共價鍵全制霸","路易斯結構、VSEPR 分子形狀、混成、分子極性"],metallic:["⚙️ 金屬鍵全制霸","電子海、晶體堆積、合金、四大晶體分類"],imf:["💧 分子間作用力全制霸","凡得瓦力、氫鍵、沸點比較、相似相溶"]};
 /* 學期 → 章節 → 教材代號；新增教材時把代號加進對應章節 */
 const TERM={a:["高二上",[["原子結構",["electron","periodic"]],["化學鍵與分子間作用力",["ionic","covalent","metallic","imf"]]]],b:["高二下",[]]};
 let term="a";try{if(localStorage.getItem("g11term")==="b")term="b"}catch(e){}
@@ -1379,8 +1379,8 @@ const zoneOf=k=>Object.keys(ROOM).find(z=>ROOM[z].includes(k))||"g11";
 function openLesson(k){let d=$("lesson");const m=document.querySelector("main");if(!k){if(d){d.remove();m.hidden=false;dispatchEvent(new Event("resize"));$("room").scrollIntoView()}return}
 if(d)d.remove();d=document.createElement("section");d.id="lesson";d.style.cssText="border:0;border-radius:0;padding-inline:0;padding-bottom:0";d.innerHTML=`<div><button>← 返回${Z[zoneOf(k)]}</button><b>${LES[k][0]}</b></div><iframe src="lessons/${k}.html" title="${LES[k][0]}"></iframe>`;d.querySelector("button").onclick=()=>location.hash=zoneOf(k);m.after(d);m.hidden=true;d.querySelector("button").focus()}
 /* 不分學期的分區教材：分區代號 → 教材代號 */
-const ROOM={g10:["formula","mole","atom"]};
-function cards(box,ids){const p=document.createElement("p");p.textContent="從國中銜接高一：化學式、莫耳與化學計量、原子構造與週期表。每份教材四個關卡，全數通關可領取證書，每張證書是校徽的一角，可以拼在一起。";const g=document.createElement("div");g.className="les";for(const k of ids)g.append(card(k));box.append(p,g);views6(box)}
+const ROOM={g10:["formula","mole","atom","matter"]};
+function cards(box,ids){const p=document.createElement("p");p.textContent="從國中銜接高一：化學式、莫耳與化學計量、原子構造與週期表、物質的分類與分離。每份教材四個關卡，全數通關可領取證書，四張證書可以拼成完整的彰中校徽。";const g=document.createElement("div");g.className="les";for(const k of ids)g.append(card(k));box.append(p,g);views6(box)}
 function views6(box){fetch("/api/count",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(c=>box.querySelectorAll(".v").forEach(e=>e.textContent=`瀏覽 ${c[e.dataset.k]||0} 次`)).catch(()=>{})}
 function show(){const h=location.hash.slice(1),L=LES[h]?h:"",k=L?zoneOf(L):Z[h]?h:"g10";window.walkTo&&walkTo(k);$("room").innerHTML=`<h2>${Z[k]}</h2>${k==="gsat"||k==="g11"||ROOM[k]?"":"<p>資料準備中</p>"}`;if(k==="gsat")list($("room"),k);if(L)for(const t in TERM)if(TERM[t][1].some(c=>c[1].includes(L)))setTerm(t);if(k==="g11")lessons($("room"));if(ROOM[k])cards($("room"),ROOM[k]);openLesson(L);for(const z in Z)$("z-"+z).classList.toggle("on",z===k)}
 for(const k in Z){const g=$("z-"+k),go=()=>{const ms=window.walkTo?walkTo(k):0;location.hash=k;clearTimeout(window.sc);window.sc=setTimeout(()=>$("room").scrollIntoView({behavior:"smooth"}),ms?ms+300:0)};g.onclick=go;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}}
