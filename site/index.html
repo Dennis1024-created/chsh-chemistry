@@ -70,9 +70,9 @@ const pts=a=>a.split(" ").map(p=>Q(...p.split(",").map(Number)).join(",")).join(
 const rc=(x,y,u,v)=>`${x},${y} ${u},${y} ${u},${v} ${x},${v}`;
 const put=(n,a,h,c)=>{const P=a.split(" ").map(p=>p.split(",").map(Number)),m=i=>(Math.min(...P.map(p=>p[i]))+Math.max(...P.map(p=>p[i])))/2;bld(n,pts(a),h,c,...Q(m(0),m(1)))};
 const LOW=12,SA=-11,SB2=8,inLow=(x,z)=>x<166&&z>5&&(x>-284||(z>195&&x>-300)),
-LW2=18,GRD=[],gy=(x,z)=>x<-303&&z>-252&&z<-47?-LW2*Math.min(1,(-303-x)/23):z>SA&&z<SB2&&x>-284&&x<150?-LOW*(z-SA)/(SB2-SA):z>=SB2&&x<176&&(x>-284||(z>195&&x>-300))?-LOW:0;
+LW2=18,GRD=[],gy=(x,z)=>x<-303&&z>(x<-334?-264:-252)&&z<-47?-LW2*Math.min(1,(-303-x)/23):z>SA&&z<SB2&&x>-284&&x<150?-LOW*(z-SA)/(SB2-SA):z>=SB2&&x<176&&(x>-284||(z>195&&x>-300))?-LOW:0;
 const zW=x=>270.9-.1838*x,gp=(P,h,top,col)=>{const g=new T.ExtrudeGeometry(new T.Shape(P.map(([x,z])=>new T.Vector2(x,-z))),{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);return add(g,col,0,top-h,0)};
-[[[-497,-290],[-92,-290],[-92,SA],[-497,SA],[-497,-47],[-303,-47],[-303,-252],[-497,-252]],[[-62,-290],[240,-290],[240,SA],[-62,SA]],[[-92,-290],[-62,-290],[-62,-92.5],[-86,-97],[-92,-70]],[[-92,-70],[-62,-70],[-62,SA],[-92,SA]],[[270,-290],[550,-290],[550,SA],[270,SA]],[[240,-290],[270,-290],[270,-114],[240,-114]],[[240,-38],[270,-38],[270,SA],[240,SA]],[[-497,SA],[-284,SA],[-284,195],[-300,195],[-300,zW(-300)],[-497,zW(-497)]],[[150,SA],[550,SA],[550,zW(550)],[176,zW(176)],[176,SB2],[150,SB2]]].forEach(P=>GRD.push(gp(P,24,0,"#8fce5a")));GRD.push(gp([[-497,-252],[-303,-252],[-303,-47],[-497,-47]],8,-LW2,"#86c455"));
+[[[-497,-290],[-92,-290],[-92,SA],[-497,SA],[-497,-47],[-303,-47],[-303,-252],[-334,-252],[-334,-264],[-497,-264]],[[-62,-290],[240,-290],[240,SA],[-62,SA]],[[-92,-290],[-62,-290],[-62,-92.5],[-86,-97],[-92,-70]],[[-92,-70],[-62,-70],[-62,SA],[-92,SA]],[[270,-290],[550,-290],[550,SA],[270,SA]],[[240,-290],[270,-290],[270,-114],[240,-114]],[[240,-38],[270,-38],[270,SA],[240,SA]],[[-497,SA],[-284,SA],[-284,195],[-300,195],[-300,zW(-300)],[-497,zW(-497)]],[[150,SA],[550,SA],[550,zW(550)],[176,zW(176)],[176,SB2],[150,SB2]]].forEach(P=>GRD.push(gp(P,24,0,"#8fce5a")));GRD.push(gp([[-497,-264],[-303,-264],[-303,-47],[-497,-47]],8,-LW2,"#86c455"));
 const lowG=gp([[-300,SA],[176,SA],[176,zW(176)],[-300,zW(-300)]],12,-LOW,"#86c455");
 const win=new T.BoxGeometry(10,8,2);
 function bld(n,p,h,c,lx,lz){const P=p.split(" ").map(q=>q.split(",").map(Number)).map(([x,y])=>[x-497,y-390]);
@@ -1005,7 +1005,7 @@ ball=(x,y,z,r,c,h=1)=>{const m=add(new T.SphereGeometry(r,10,8),c,x,y,z);m.scale
 stone=(x,y,z,r,sx,sy,sz,c,a=0)=>{const m=add(new T.DodecahedronGeometry(r),c,x,y,z);m.scale.set(sx,sy,sz);m.rotation.y=a;return m},SS="#c3cacd",TE="#2f6176",
 fence=(p,q,h=8,c=TE,s=1.6)=>{const L=Math.hypot(q[0]-p[0],q[2]-p[2]),n=Math.round(L/s),at=(t,y)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t+y,p[2]+(q[2]-p[2])*t];for(let i=0;i<=n;i++){const k=i%6==0||i==n,a=at(i/n,0),H=k?h:h-1.6;b(k?.7:.32,H-(k?0:.8),k?.7:.32,c,a[0],a[1]+(k?H/2:.8+(H-.8)/2),a[2])}rod(at(0,h),at(1,h),.3,c);rod(at(0,h-1.6),at(1,h-1.6),.24,c);rod(at(0,.8),at(1,.8),.24,c)};
 /* 擋土牆與坡面 */
-const WC="#a39c8e";b(1.4,D+.8,205,WC,-303.4,-D/2+.1,-149.5);b(194,D+.8,1.4,WC,-400,-D/2+.1,-251.6);b(194,D+1.4,1.6,WC,-400,-D/2+.4,-47.4);fence([-496,1,-46.6],[-304,1,-46.6],8,"#aeb6b8",4);
+const WC="#a39c8e";b(1.4,D+.8,205,WC,-303.4,-D/2+.1,-149.5);b(31,D+.8,1.4,WC,-318.6,-D/2+.1,-251.6);b(163,D+.8,1.4,WC,-415.5,-D/2+.1,-263.6);b(1.4,D+.8,12.6,WC,-334.4,-D/2+.1,-257.6);b(162,.4,16.5,"#8d8a83",-415.6,-D+.2,-255);fence([-496,.5,-264.2],[-335,.5,-264.2],7,"#aeb6b8",4);b(194,D+1.4,1.6,WC,-400,-D/2+.4,-47.4);fence([-496,1,-46.6],[-304,1,-46.6],8,"#aeb6b8",4);
 [[-197.6,76.4],[-104.6,57]].forEach(([z,l],n)=>{prof([[-304,-1],[-307,-2],[-325,-D+1.4],[-325,-D],[-304,-D]],z,l,n?"#7d6a4c":"#74694a");b(2.2,1.6,l,"#b0a894",-304.6,.2,z+l/2);b(1.6,2.4,l,"#b7a88c",-325.6,-D+1.2,z+l/2);for(let i=0;i<l/4.4;i++)stone(-307-rnd(i)*2,-1.8,z+2+i*4.4,1.6,1.2,.7,1,i%2?"#a1937a":"#857a68",i)});
 /* 下方紅磚走道與球場邊 */
 b(13.4,.5,204,"#c07a4c",-332.8,-D+.4,-149.6);for(let z=-248;z<-50;z+=4)b(13.4,.06,.22,"#9f5f39",-332.8,-D+.7,z);for(let i=0;i<36;i++)b(2,.06,1.2,"#dcc7a2",-337+i%4*2.8,-D+.72,-160+i*2.9);b(118,.5,6,"#a65b4d",-396,-D+.4,-161);
@@ -1088,7 +1088,7 @@ for(const y of[130,470,810]){r("#6e2f26",618,y,164,150);for(let i=0;i<13;i++)for
 pic(960,400,(c,r)=>{r("#e4e1d2",0,0,960,400);for(let i=0;i<7;i++){const x=i*118;r("#aaa796",x,0,4,400);r("#8f8c7d",x,196,118,3);r("#c5c2b2",x+8,8,104,384);r("#e4e1d2",x+11,11,98,378);r("#2f3436",x+22,52,74,62);r("#b9c0bf",x+27,57,64,52);for(let k=0;k<3;k++){r("#4a5355",x+32+k*20,64,14,14);r(k%2?"#b5453c":"#5a6466",x+32+k*20,90,12,8)}r("#6d6a5d",x+98,220,6,30)}r("#2f8273",832,130,56,250);r("#246558",838,150,44,60);r("#d8d5c6",892,20,68,380);r("#4a5355",904,70,44,70)},24,10,-265,5.6,-280.5,0);
 pic(512,220,(c,r)=>{c.clearRect(0,0,512,220);c.strokeStyle="#9ba3a4";c.lineWidth=2;c.beginPath();for(let k=-220;k<512;k+=14){c.moveTo(k,0);c.lineTo(k+220,220);c.moveTo(k+220,0);c.lineTo(k,220)}c.stroke();r("#e38a2a",236,96,34,18)},25,11,-264.5,5.8,-278.4,0,0,1);
 /* 北側老樹與枯草 */
-flat([[-316,-253],[-334,-253],[-336,-284],[-314,-284]],.05,.25,"#84664b");for(let i=0;i<60;i++){const m=b(.9,.1,.6,LF[i%4],-315-rnd(i,61)*19,.36,-254-rnd(i,62)*29);m.rotation.y=rnd(i,63)*3}
+flat([[-316,-253],[-333.6,-253],[-333.6,-284],[-314,-284]],.05,.25,"#84664b");for(let i=0;i<60;i++){const m=b(.9,.1,.6,LF[i%4],-315-rnd(i,61)*19,.36,-254-rnd(i,62)*29);m.rotation.y=rnd(i,63)*3}
 {const x=-321,z=-262,B="#5b4636";rod([x,0,z],[x+.6,13,z],2.3,B,10);[[-9,24,-4],[8,23,4],[1,27,-8],[-3,25,8]].forEach(([p,y,q],i)=>{rod([x+.6,12,z],[x+p,y,z+q],1.1,B,8);ball(x+p*1.2,y+4,z+q*1.2,8.4-i*.5,["#3f7134","#4f8438","#35602e"][i%3],.8)});ball(x,34,z,8,"#4a7d38",.8);for(let i=0;i<11;i++)ball(x+Math.cos(i*1.3)*(2.6+i%3),1.6+i%4*1.9,z+Math.sin(i*1.3)*(2.6+i%3),2.1,i%2?"#5f9a3e":"#4a7f36",.8);for(let i=0;i<24;i++){const a=rnd(i,70)*6.3,q=4+rnd(i,71)*5;rod([x+q*Math.cos(a),.3,z+q*Math.sin(a)],[x+(q+.8)*Math.cos(a),3+rnd(i,72)*2,z+(q+.8)*Math.sin(a)],.1,"#a08a62",4)}}}
 /* 無障礙坡道與轉角平台 */
 {const zs=-196,ze=-172,H=3.2,rp=(x,w,o,c)=>{const g=new T.ExtrudeGeometry(new T.Shape([[-zs,0],[-ze,0],[-ze,H+o],[-zs,.3+o]].map(p=>new T.Vector2(...p))),{depth:w,bevelEnabled:false});g.rotateY(Math.PI/2);return add(g,c,x,0,0)};
@@ -1154,10 +1154,12 @@ const r=new T.Mesh(g,new T.MeshLambertMaterial({color:"#9a9892",side:T.DoubleSid
 const cv=document.createElement("canvas");cv.width=600;cv.height=410;const c=cv.getContext("2d"),r=(col,x,y,u,v)=>{c.fillStyle=col;c.fillRect(x,y,u,v)},win=(x,y,u)=>{r("#f4f2ea",x,y,u,34);for(let i=x+3;i+10<x+u;i+=(u-3)/Math.round(u/22)){r("#3f4f5c",i,y+3,(u-3)/Math.round(u/22)-3,13);r("#3f4f5c",i,y+19,(u-3)/Math.round(u/22)-3,12)}};
 r("#dbcaa4",0,0,600,410);c.strokeStyle="#6b604e";c.lineWidth=1;c.beginPath();for(let x=0;x<600;x+=200){c.moveTo(x,30);c.lineTo(x+200,390);c.moveTo(x+200,30);c.lineTo(x,390)}c.stroke();
 for(let k=0;k<5;k++){const y=26+k*77;[[24,92],[170,30],[220,74],[386,74],[482,30],[528,62]].forEach(([x,u])=>win(x,y,u))}win(322,334,52);
-const f=new T.Mesh(new T.PlaneGeometry(w,80),new T.MeshLambertMaterial({map:new T.CanvasTexture(cv)}));f.position.set(cx,40,z0-.8);f.rotation.y=Math.PI;sc.add(f);
+const kb=sc.children.length;const f=new T.Mesh(new T.PlaneGeometry(w,80),new T.MeshLambertMaterial({map:new T.CanvasTexture(cv)}));f.position.set(cx,40,z0-.8);f.rotation.y=Math.PI;sc.add(f);
 [.12,.88].forEach(t=>b(w*.25,7,9,DK,x0+w*t,80,z0-3));b(w*.11,7,11,DK,cx,80,z0-5);
 [35,50,65].forEach(y=>{b(w*.12,8,11,DK,cx,y,z0-6);b(w*.11,.8,.8,"#d5d9db",cx,y+8,z0-11.5);for(let i=-3;i<=3;i++)b(.6,4,.6,"#d5d9db",cx+i*w*.017,y+6,z0-11.5)});
 [-.42,-.34,.1,.28,.36].forEach(t=>b(8,5,4,"#e6e6e2",cx+w*t,13,z0-3));
+/* 與柏園主體一起下移、西移 */
+sc.children.slice(kb).forEach(m=>{m.position.x-=24;m.position.y-=LW2});
 const sh=new T.Shape([[-470,off(-470)-4],[-180,off(-180)-4],[-180,10],[-470,10]].map(p=>new T.Vector2(...p)));add(new T.ExtrudeGeometry(sh,{depth:3,bevelEnabled:false}),"#8d8a82",0,0,-298);
 for(let x=-468;x<-180;x+=5)b(.7,11,.7,"#f1f2f0",x,15.5,-296.5);[13,21].forEach(y=>b(290,.7,.7,"#f1f2f0",-325,y,-296.5));b(30,22,4,"#e8ddc4",-400,off(-400)+22,-299);
 for(let i=0;i<13;i++){const x=-452+i*12,y=off(x),col=["#1d1f23","#a8262a","#1d1f23","#8d949a","#1d1f23","#f0f0ee"][i%6];
