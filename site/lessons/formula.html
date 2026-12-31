@@ -1993,6 +1993,19 @@
       ctx.fillText('PASS!', 0, 18);
       ctx.restore();
 
+      // 未通關時加上預覽浮水印
+      if (!isAllStagesPassed()) {
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        ctx.rotate(-0.2);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = 'rgba(200, 30, 30, 0.38)';
+        ctx.font = '900 250px "Noto Sans TC", sans-serif';
+        ctx.fillText('預覽樣張', 0, 0);
+        ctx.restore();
+      }
+
       // 9. 可選：列印拼接對齊線（右邊界與下邊界虛線 + 十字對位記號）
       if (showGuides) {
         ctx.save();
