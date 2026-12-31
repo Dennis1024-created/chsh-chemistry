@@ -2191,6 +2191,18 @@
       ctx.fillText('彰中化學', 0, -12);
       ctx.fillText('認證通過', 0, 14);
       ctx.restore();
+
+      if (!isAllPassed()) {
+        ctx.save();
+        ctx.translate(cardCx, cardY + cardH / 2);
+        ctx.rotate(-0.2);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = 'rgba(200, 30, 30, 0.22)';
+        ctx.font = '900 130px "Noto Sans TC", sans-serif';
+        ctx.fillText('預覽樣張', 0, 0);
+        ctx.restore();
+      }
     }
 
     function downloadCertPng() {
