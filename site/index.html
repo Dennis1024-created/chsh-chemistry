@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>彰中化學探索島</title>
-<meta name="claude:search" content="彰化高中校園立體地圖形式的化學教學網站。點選分區，小人走到該處；高二課程有電子組態、週期性質互動教材，學測精選試題攻略列出 110 到 115 年題目，其他分區資料準備中。">
+<meta name="claude:search" content="彰化高中校園立體地圖形式的化學教學網站。點選分區，小人走到該處；高二課程分上下學期，上學期有電子組態、週期性質、離子鍵、共價鍵與 VSEPR、金屬鍵、分子間作用力六份互動闖關教材，學測精選試題攻略列出 110 到 115 年題目，其他分區資料準備中。">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef4f5;--card:#fff;--ink:#17333b;--sub:#4d666d;--brick:#a84632;--hill:#4f7a52;--line:#c5d6d9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -38,6 +38,16 @@ button.z.on{border-color:#fff;background:#a84632}
 .cmp{position:absolute;right:8px;top:8px;width:84px;height:84px;border-radius:50%;background:transparent;border:2px solid #17333b59;pointer-events:none;z-index:2;color:#17333b;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff;font-weight:700;font-size:13px;line-height:1}
 .cmp b,.cmp i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-style:normal}
 .cmp i{width:10px;height:44px;background:linear-gradient(#c0392b 50%,#8a979c 50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);opacity:.8}
+.terms{display:flex;gap:8px;margin:12px 0}.terms button{font:inherit;font-weight:700;flex:0 1 160px;min-height:44px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 16px;cursor:pointer}.terms button[aria-pressed=true]{background:#17333b;border-color:#17333b;color:#fff}
+#room h3{margin:20px 0 0;font-size:1.05rem}
+.les{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin-top:12px}
+.les button{font:inherit;text-align:left;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;line-height:1.6}
+.les button:hover{border-color:var(--brick)}.les b{display:block;font-size:1.1rem}.les span{display:block;color:var(--sub);font-size:.9rem}.les i{font-style:normal;font-weight:700;color:var(--brick)}
+main[hidden],#lesson[hidden]{display:none}
+#lesson{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:#fdfbf7;padding-top:env(safe-area-inset-top,0px)}
+#lesson div{display:flex;align-items:center;gap:12px;padding:6px 12px;background:#17333b;color:#fff}#lesson div b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lesson button{font:inherit;font-weight:700;flex:none;min-height:40px;color:#17333b;background:#ffd83d;border:0;border-radius:20px;padding:4px 16px;cursor:pointer}
+#lesson iframe{flex:1;width:100%;border:0;display:block}
 </style>
 </head>
 <body>
@@ -1353,10 +1363,21 @@ window.__live=live;lab();live(1);draw();wake();
 const LOCAL=true;
 addEventListener("focus",()=>{const u=document.querySelector("#room ul");if(LOCAL&&u)hits(u)});
 function hits(ul){fetch("/api/count",{cache:"no-store"}).then(r=>r.json()).then(c=>ul.querySelectorAll("small").forEach(h=>h.textContent=`　瀏覽 ${c[h.dataset.y]||0} 次`)).catch(()=>{})}
-const LIST={gsat:[115,114,113,112,111,110].map(y=>[y,`${y} 學科能力化學科精選題攻略`,`chemistry-${y}-quiz.html`]),g11:[["ec","電子組態全制霸｜互動軌域實驗室","electron-configuration.html"],["pt","週期性質全制霸｜互動趨勢實驗室","periodic-trends.html"]]};
+const LIST={gsat:[115,114,113,112,111,110].map(y=>[y,`${y} 學科能力化學科精選題攻略`,`chemistry-${y}-quiz.html`])};
 function list(box,k){const ul=document.createElement("ul");LIST[k].forEach(([id,name,file])=>{const li=document.createElement("li");if(LOCAL){const a=document.createElement("a");a.href="files/"+file;a.target="_blank";a.textContent=name;li.append(a);const h=document.createElement("small");h.dataset.y=id;li.append(h)}else li.textContent=name;ul.append(li)});box.append(ul);if(LOCAL)hits(ul);if(!LOCAL){const p=document.createElement("p");p.textContent=k==="gsat"?"題目檔案請開啟下載的完整版使用。":"教材檔案請開啟下載的完整版使用。";box.append(p)}}
 (async()=>{if(!window.claude)return;const db=await claude.use("db"),user=await claude.use("user");if(!db||!user)return;const ref=db.doc("views/"+await user.id()),snap=await ref.get();if(snap.exists||!snap.metadata.fromCache)await ref.set({n:(snap.exists?snap.data().n:0)+1});db.collection("views").onSnapshot(q=>{const e=$("count");e.textContent="累計瀏覽次數："+q.docs.reduce((t,d)=>t+(Number(d.data().n)||0),0)})})().catch(()=>{});
-function show(){const h=location.hash.slice(1),k=Z[h]?h:"g10";window.walkTo&&walkTo(k);$("room").innerHTML=`<h2>${Z[k]}</h2>${LIST[k]?"":"<p>資料準備中</p>"}`;if(LIST[k])list($("room"),k);for(const z in Z)$("z-"+z).classList.toggle("on",z===k)}
+/* 高二課程互動教材：檔案在 lessons/，網址加 #代號 可直接開啟 */
+const LES={electron:["⚛️ 電子組態全制霸","軌域填電子、遞建原理、洪德定則、Cr / Cu 例外"],periodic:["📈 週期性質全制霸","原子半徑、離子半徑、游離能、電負度"],ionic:["🧂 離子鍵全制霸","電子轉移、晶格能、晶體結構、導電與脆性"],covalent:["🧊 共價鍵全制霸","路易斯結構、VSEPR 分子形狀、混成、分子極性"],metallic:["⚙️ 金屬鍵全制霸","電子海、晶體堆積、合金、四大晶體分類"],imf:["💧 分子間作用力全制霸","凡得瓦力、氫鍵、沸點比較、相似相溶"]};
+/* 學期 → 章節 → 教材代號；新增教材時把代號加進對應章節 */
+const TERM={a:["高二上",[["原子結構",["electron","periodic"]],["化學鍵與分子間作用力",["ionic","covalent","metallic","imf"]]]],b:["高二下",[]]};
+let term="a";try{if(localStorage.getItem("g11term")==="b")term="b"}catch(e){}
+function setTerm(t){term=t;try{localStorage.setItem("g11term",t)}catch(e){}}
+function lessons(box){const t=document.createElement("div");t.className="terms";t.setAttribute("role","group");t.setAttribute("aria-label","選擇學期");for(const k in TERM){const b=document.createElement("button");b.textContent=TERM[k][0];b.setAttribute("aria-pressed",k===term);b.onclick=()=>{setTerm(k);box.querySelectorAll(".terms~*").forEach(e=>e.remove());t.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));fill()};t.append(b)}box.append(t);
+function fill(){const p=document.createElement("p"),C=TERM[term][1];p.textContent=C.length?"每份教材都有模擬器、重點速記與四關闖關，全數通關可領取結業證書。":"資料準備中";box.append(p);for(const [n,ids] of C){const h=document.createElement("h3");h.textContent=n;const g=document.createElement("div");g.className="les";for(const k of ids){const b=document.createElement("button");b.innerHTML=`<b>${LES[k][0]}</b><span>${LES[k][1]}</span><i>開始學習 →</i><span class="v" data-k="${k}"></span>`;b.onclick=()=>location.hash=k;g.append(b)}box.append(h,g)}views6(box)}fill()}
+function openLesson(k){let d=$("lesson");const m=document.querySelector("main");if(!k){if(d){d.remove();m.hidden=false;dispatchEvent(new Event("resize"));$("room").scrollIntoView()}return}
+if(d)d.remove();d=document.createElement("section");d.id="lesson";d.style.cssText="border:0;border-radius:0;padding-inline:0;padding-bottom:0";d.innerHTML=`<div><button>← 返回高二課程</button><b>${LES[k][0]}</b></div><iframe src="lessons/${k}.html" title="${LES[k][0]}"></iframe>`;d.querySelector("button").onclick=()=>location.hash="g11";m.after(d);m.hidden=true;d.querySelector("button").focus()}
+function views6(box){fetch("/api/count",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(c=>box.querySelectorAll(".v").forEach(e=>e.textContent=`瀏覽 ${c[e.dataset.k]||0} 次`)).catch(()=>{})}
+function show(){const h=location.hash.slice(1),L=LES[h]?h:"",k=L?"g11":Z[h]?h:"g10";window.walkTo&&walkTo(k);$("room").innerHTML=`<h2>${Z[k]}</h2>${k==="gsat"||k==="g11"?"":"<p>資料準備中</p>"}`;if(k==="gsat")list($("room"),k);if(L)for(const t in TERM)if(TERM[t][1].some(c=>c[1].includes(L)))setTerm(t);if(k==="g11")lessons($("room"));openLesson(L);for(const z in Z)$("z-"+z).classList.toggle("on",z===k)}
 for(const k in Z){const g=$("z-"+k),go=()=>{const ms=window.walkTo?walkTo(k):0;location.hash=k;clearTimeout(window.sc);window.sc=setTimeout(()=>$("room").scrollIntoView({behavior:"smooth"}),ms?ms+300:0)};g.onclick=go;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}}
 addEventListener("hashchange",show);show();
 if(LOCAL)fetch("/api/count?id=site",{method:"POST"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(c=>$("count").textContent="網站瀏覽次數："+c.site).catch(()=>{});
