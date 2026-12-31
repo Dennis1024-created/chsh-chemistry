@@ -46,7 +46,7 @@ button.z.on{border-color:#fff;background:#a84632}
 <div class="stage" id="stage"></div>
 <p class="ctl"><button class="opt" id="l">向左轉</button><button class="opt" id="r">向右轉</button><button class="opt" id="in">放大</button><button class="opt" id="out">縮小</button><button class="opt" id="reset">回正</button><button class="opt" id="pz" aria-pressed="true">學生暫停</button></p>
 <section id="room" aria-live="polite"></section>
-<p><small>立體地圖為示意圖，可拖曳旋轉。</small></p>
+<p><small>立體地圖為示意圖。單指拖曳旋轉，雙指拖曳移動地圖、捏合縮放；用滑鼠時按住右鍵拖曳可移動。</small></p>
 <p id="count" style="text-align:center"></p>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -849,16 +849,28 @@ const tx=-196,ty=off(tx);for(let k=0;k<5;k++)add(new T.CylinderGeometry(1.6,2.6,
 [[0,46,15],[-7,36,10],[8,38,11],[3,57,10]].forEach(([p,q,s])=>add(new T.SphereGeometry(s,10,8),"#2c4f28",tx+p,ty+q,-311));
 ["#43566b","#2b3a55","#1d1f23"].forEach((col,i)=>{const x=-286+i*36,y=off(x);const m=b(28,7,13,col,x,y+6,-323);m.rotation.z=A;b(17,6,12,col,x-2,y+12,-323).rotation.z=A;b(15,4,12.4,"#2a333b",x-2,y+12.5,-323);
 [-9,9].forEach(o=>[-6.5,6.5].forEach(p=>{add(new T.CylinderGeometry(3,3,2,12),"#121212",x+o,off(x+o)+3,-323+p).rotation.x=Math.PI/2}))})}
-let yaw=0,pit=.85,zoom=1,drag;
+let yaw=0,pit=.85,zoom=1,drag,tx=0,tz=0,pinch;
 const cmp=document.createElement("div");cmp.className="cmp";cmp.setAttribute("aria-label","指南針");cmp.innerHTML="<i></i><b>北</b><b>東</b><b>南</b><b>西</b>";st.append(cmp);
 function draw(){man.position.y=gy(man.position.x,man.position.z);const w=st.clientWidth,h=st.clientHeight;const sz=re.getSize(new T.Vector2);if(sz.x!==w||sz.y!==h)re.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();
-const d=Math.max(830,1500/cam.aspect)/zoom;cam.position.set(d*Math.cos(pit)*Math.sin(yaw),d*Math.sin(pit),d*Math.cos(pit)*Math.cos(yaw));cam.lookAt(0,0,0);re.render(sc,cam);
+const d=Math.max(830,1500/cam.aspect)/zoom;cam.position.set(tx+d*Math.cos(pit)*Math.sin(yaw),d*Math.sin(pit),tz+d*Math.cos(pit)*Math.cos(yaw));cam.lookAt(tx,0,tz);re.render(sc,cam);
 cmp.querySelector("i").style.transform=`translate(-50%,-50%) rotate(${yaw}rad)`;cmp.querySelectorAll("b").forEach((e,i)=>{const a=yaw+i*Math.PI/2;e.style.left=40+31*Math.sin(a)+"px";e.style.top=40-31*Math.cos(a)+"px";e.style.color=i?"":"#c0392b"});
-tags.forEach(([el,x,y,z])=>{const v=new T.Vector3(x,y,z).project(cam);el.style.left=(v.x+1)*w/2+"px";el.style.top=(1-v.y)*h/2+"px"})}
-st.onpointerdown=e=>{if(e.target===re.domElement){drag=[e.clientX,e.clientY];st.setPointerCapture(e.pointerId)}};
-st.onpointermove=e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.006;pit=Math.min(1.45,Math.max(.4,pit+(e.clientY-drag[1])*.005));drag=[e.clientX,e.clientY];draw()};
-st.onpointerup=st.onpointercancel=()=>drag=null;
-const act={l:()=>yaw-=.4,r:()=>yaw+=.4,in:()=>zoom=Math.min(2.2,zoom*1.25),out:()=>zoom=Math.max(.7,zoom/1.25),reset:()=>{yaw=0;pit=.85;zoom=1}};
+tags.forEach(([el,x,y,z])=>{const v=new T.Vector3(x,y,z).project(cam);el.style.visibility=v.z>1?"hidden":"";el.style.left=(v.x+1)*w/2+"px";el.style.top=(1-v.y)*h/2+"px"})}
+/* 平移：依畫面方向移動地圖中心；回傳是否真的有移動 */
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),setZoom=z=>zoom=clamp(z,.7,3.5),
+pan=(dx,dy)=>{const d=Math.max(830,1500/cam.aspect)/zoom,k=2*d*Math.tan(cam.fov*Math.PI/360)/st.clientHeight,f=dy*k/Math.sin(pit),s=Math.sin(yaw),c=Math.cos(yaw),ox=tx,oz=tz;tx=clamp(tx-dx*k*c-f*s,-480,520);tz=clamp(tz+dx*k*s-f*c,-310,340);return Math.abs(tx-ox)+Math.abs(tz-oz)>.01};
+st.onpointerdown=e=>{if(e.target===re.domElement&&!pinch){drag=[e.clientX,e.clientY,e.button===2||e.shiftKey];st.setPointerCapture(e.pointerId)}};
+st.onpointermove=e=>{if(!drag||pinch)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(drag[2])pan(dx,dy);else{yaw-=dx*.006;pit=clamp(pit+dy*.005,.4,1.45)}drag[0]=e.clientX;drag[1]=e.clientY;draw()};
+st.onpointerup=st.onpointercancel=()=>drag=null;st.oncontextmenu=e=>{if(e.target===re.domElement)e.preventDefault()};
+/* 觸控螢幕：雙指拖移、捏合縮放 */
+const two=e=>{const[a,b]=e.touches;return{x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2,d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1}};
+st.addEventListener("touchstart",e=>{if(e.touches.length===2&&[...e.touches].every(p=>st.contains(p.target))){if(e.cancelable)e.preventDefault();drag=null;pinch=two(e)}else pinch=null},{passive:false});
+st.addEventListener("touchmove",e=>{if(!pinch||e.touches.length!==2)return;if(e.cancelable)e.preventDefault();const n=two(e);setZoom(zoom*n.d/pinch.d);pan(n.x-pinch.x,n.y-pinch.y);pinch=n;draw()},{passive:false});
+["touchend","touchcancel"].forEach(k=>st.addEventListener(k,e=>{if(e.touches.length<2){pinch=null;drag=null}}));
+["gesturestart","gesturechange"].forEach(k=>st.addEventListener(k,e=>e.preventDefault()));
+/* 觸控板：雙指拖移、捏合縮放；一般滑鼠滾輪仍捲動頁面 */
+let pad=0;st.addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();setZoom(zoom*Math.exp(-clamp(e.deltaY,-40,40)*.01));draw();return}
+const fine=e.deltaMode===0&&(e.deltaX!==0||Math.abs(e.deltaY)<50||e.timeStamp-pad<250);if(!fine)return;pad=e.timeStamp;if(pan(-e.deltaX,-e.deltaY)){e.preventDefault();draw()}},{passive:false});
+const act={l:()=>yaw-=.4,r:()=>yaw+=.4,in:()=>setZoom(zoom*1.25),out:()=>setZoom(zoom/1.25),reset:()=>{yaw=0;pit=.85;zoom=1;tx=tz=0}};
 for(const k in act)$(k).onclick=()=>{act[k]();draw()};
 addEventListener("resize",draw);
 /* 合併靜態建築，減少繪製負擔 */
