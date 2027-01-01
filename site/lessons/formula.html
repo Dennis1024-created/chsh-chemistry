@@ -609,7 +609,7 @@
 <button onclick="updateCertName()" class="pop-btn px-4 py-2.5 rounded-xl bg-pop-yellow text-pop-ink font-black text-sm shrink-0">更新</button>
 </div>
 <div class="flex flex-wrap items-center gap-3">
-              <button onclick="downloadCertificate()" class="pop-btn flex-1 px-5 py-2.5 rounded-xl bg-pop-pink text-white font-black text-sm flex items-center justify-center gap-2">
+              <button onclick="openCertSave()" class="pop-btn flex-1 px-5 py-2.5 rounded-xl bg-pop-pink text-white font-black text-sm flex items-center justify-center gap-2">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                 下載 1/4 校徽證書 (PNG)
               </button>
@@ -633,6 +633,16 @@
   </main>
 
   <!-- 自訂重置確認彈窗（取代 confirm） -->
+  <div id="cert-save" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65" role="dialog" aria-modal="true" aria-label="證書圖片">
+    <div class="pop-card rounded-3xl p-4 w-full max-w-3xl bg-white space-y-4" style="max-height:100%;overflow:auto">
+      <p class="text-sm font-black text-pop-ink">手機：按「儲存／分享」，或長按圖片儲存。電腦：按「直接下載」，或在圖片上按右鍵另存。</p>
+      <img id="cert-save-img" alt="結業證書" class="w-full h-auto block border-2 border-pop-ink">
+      <div class="flex justify-end gap-3">
+        <button id="cert-save-btn" onclick="downloadCertificate()" class="pop-btn px-4 py-2 rounded-xl bg-pop-pink text-white text-sm font-black">直接下載</button>
+        <button onclick="document.getElementById('cert-save').classList.add('hidden')" class="pop-btn px-4 py-2 rounded-xl bg-white text-pop-ink text-sm font-black">關閉</button>
+      </div>
+    </div>
+  </div>
   <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65">
     <div class="pop-card rounded-3xl p-6 max-w-sm w-full bg-white space-y-5 animate-comic-pop">
       <div class="flex items-center gap-3">
@@ -2051,16 +2061,25 @@
       }
     }
 
-    function downloadCertificate() {
-      playSound('click');
-      const canvas = document.getElementById('cert-canvas');
-      const link = document.createElement('a');
-      const safeName = (appState.userName || '學員').replace(/[\\/:*?"<>|]/g, '');
-      link.download = `化學式全制霸_彰中校徽拼圖1of4_${safeName}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      showToast('🎉 彰化高中校徽 1/4 拼圖證書已開始下載！');
+    const certName = () => `化學式全制霸_彰中校徽拼圖1of4_${(appState.userName || '學員').replace(/[\\/:*?"<>|]/g, '')}.png`;
+    function openCertSave() {
+      playSound('click'); drawCertificateCanvas();
+      document.getElementById('cert-save-img').src = document.getElementById('cert-canvas').toDataURL('image/png');
+      document.getElementById('cert-save-btn').textContent = canShareCert() ? '儲存／分享' : '直接下載';
+      document.getElementById('cert-save').classList.remove('hidden');
     }
+/* 手機：叫出系統的分享選單，可存到相簿；不支援時改為下載 */
+function certFile() {
+  const c = document.getElementById('cert-canvas'), b = atob(c.toDataURL('image/png').split(',')[1]), u = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+  return new File([u], certName(), { type: 'image/png' });
+}
+const canShareCert = () => { try { return matchMedia('(pointer: coarse)').matches && !!navigator.canShare && navigator.canShare({ files: [new File(['x'], 'a.png', { type: 'image/png' })] }); } catch (e) { return false; } };
+async function downloadCertificate() {
+  const f = certFile();
+  if (canShareCert()) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; showToast('請改用長按圖片儲存'); return; } }
+  const a = document.createElement('a'), u = URL.createObjectURL(f); a.download = f.name; a.href = u; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+}
 
     // =========================================================================
     // 9. 重置進度彈窗

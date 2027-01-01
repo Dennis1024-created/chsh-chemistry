@@ -446,10 +446,10 @@
 
   <div id="cert-save" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65" role="dialog" aria-modal="true" aria-label="證書圖片">
     <div class="pop-card rounded-3xl p-4 w-full max-w-3xl bg-white space-y-4" style="max-height:100%;overflow:auto">
-      <p class="text-sm font-black text-pop-ink">手機：長按圖片儲存。電腦：在圖片上按右鍵另存，或按「直接下載」。</p>
+      <p class="text-sm font-black text-pop-ink">手機：按「儲存／分享」，或長按圖片儲存。電腦：按「直接下載」，或在圖片上按右鍵另存。</p>
       <img id="cert-save-img" alt="結業證書" class="w-full h-auto block border-2 border-pop-ink">
       <div class="flex justify-end gap-3">
-        <button onclick="downloadCertificate()" class="pop-btn px-4 py-2 rounded-xl bg-pop-pink text-white text-sm font-black">直接下載</button>
+        <button id="cert-save-btn" onclick="downloadCertificate()" class="pop-btn px-4 py-2 rounded-xl bg-pop-pink text-white text-sm font-black">直接下載</button>
         <button onclick="$('cert-save').classList.add('hidden')" class="pop-btn px-4 py-2 rounded-xl bg-white text-pop-ink text-sm font-black">關閉</button>
       </div>
     </div>
@@ -979,8 +979,20 @@ function drawCertificate() {
   c.strokeStyle = '#FF2A85'; c.lineWidth = 4; c.setLineDash([16, 12]); c.beginPath(); c.moveTo(30, 3); c.lineTo(W, 3); c.moveTo(W - 3, 0); c.lineTo(W - 3, H - 30); c.stroke(); c.setLineDash([]);
   [[X + 508, 14, '✂ 上側拼接邊'], [W - 168, H - 72, '✂ 右側拼接邊']].forEach(([x, y, t]) => { c.fillStyle = 'rgba(17,17,17,.78)'; c.fillRect(x, y, 150, 30); c.fillStyle = '#FFE600'; font(900, 15); c.textAlign = 'center'; c.fillText(t, x + 75, y + 21); c.textAlign = 'left'; });
 }
-function openCertSave() { playSound('click'); drawCertificate(); $('cert-save-img').src = $('cert-canvas').toDataURL('image/png'); $('cert-save').classList.remove('hidden'); }
-function downloadCertificate() { const a = document.createElement('a'); a.download = `原子與週期表全制霸_彰中校徽拼圖3of4_${(appState.userName || '學員').replace(/[\\/:*?"<>|]/g, '')}.png`; a.href = $('cert-canvas').toDataURL('image/png'); a.click(); }
+function openCertSave() { playSound('click'); drawCertificate(); $('cert-save-img').src = $('cert-canvas').toDataURL('image/png'); $('cert-save-btn').textContent = canShareCert() ? '儲存／分享' : '直接下載'; $('cert-save').classList.remove('hidden'); }
+const certName = () => `原子與週期表全制霸_彰中校徽拼圖3of4_${(appState.userName || '學員').replace(/[\\/:*?"<>|]/g, '')}.png`;
+/* 手機：叫出系統的分享選單，可存到相簿；不支援時改為下載 */
+function certFile() {
+  const c = document.getElementById('cert-canvas'), b = atob(c.toDataURL('image/png').split(',')[1]), u = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+  return new File([u], certName(), { type: 'image/png' });
+}
+const canShareCert = () => { try { return matchMedia('(pointer: coarse)').matches && !!navigator.canShare && navigator.canShare({ files: [new File(['x'], 'a.png', { type: 'image/png' })] }); } catch (e) { return false; } };
+async function downloadCertificate() {
+  const f = certFile();
+  if (canShareCert()) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; showToast('請改用長按圖片儲存'); return; } }
+  const a = document.createElement('a'), u = URL.createObjectURL(f); a.download = f.name; a.href = u; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+}
 const openResetModal = () => { playSound('click'); $('reset-modal').classList.remove('hidden'); };
 function confirmResetProgress() { const s = appState.soundEnabled; appState = blank(); appState.soundEnabled = s; certPreview = false; saveState(); $('reset-modal').classList.add('hidden'); switchView('home'); showToast('已重置學習進度'); }
 
