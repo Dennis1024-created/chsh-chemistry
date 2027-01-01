@@ -1,6 +1,6 @@
 import { getStore } from "@netlify/blobs";
 
-const IDS = ["site", "110", "111", "112", "113", "114", "115", "electron", "periodic", "ionic", "covalent", "metallic", "imf", "formula", "mole", "atom", "matter", "organic", "redox", "acidbase", "precip", "pptrule", "conc"];
+const IDS = ["site", "110", "111", "112", "113", "114", "115", "electron", "periodic", "ionic", "covalent", "metallic", "imf", "formula", "mole", "atom", "matter", "organic", "redox", "acidbase", "precip", "pptrule", "conc", "bond"];
 
 // 每次瀏覽寫入一筆獨立紀錄，多人同時開啟也不會互相覆蓋
 export default async (req) => {
