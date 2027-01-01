@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>氧化還原反應｜高一化學互動講義</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* 元素用分子模型的標準色：碳黑、氧紅、氮藍、硫黃、磷橘、氫白 */
+:root{--bg:#eef4f5;--card:#fff;--ink:#1d2a2f;--sub:#4a5f66;--line:#c9d7da;--brick:#a84632;--C:#3a4145;--O:#d23b2e;--N:#2f62c9;--S:#e2b714;--P:#e57a1a;--ok:#1f7a45;--mark:#fff3b8}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.85 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+h1,h2{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:900;line-height:1.35;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.9rem,5vw,2.9rem)}h2{font-size:clamp(1.5rem,3.6vw,2rem)}h3{font-size:1.15rem;font-weight:700;margin:1.8em 0 .4em;line-height:1.5}
+p{margin:.5em 0}ul{margin:.4em 0;padding-left:1.3em}li{margin:.25em 0}sub,sup{line-height:0;font-size:.72em}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default}
+:focus-visible{outline:3px solid #1b6fd1;outline-offset:2px}
+header{background:var(--ink);color:#fff;padding:34px 20px 30px}header>div{max-width:1120px;margin:auto}header p{color:#d5e1e4;max-width:44em}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:8px;padding:8px 16px;font-weight:700;line-height:1.5;min-height:44px}.btn:hover:not(:disabled){background:#e4edef}.btn[aria-pressed=true]{background:var(--ink);color:#fff}.btn:disabled{opacity:.45}
+header .btn{border-color:#fff}header .btn[aria-pressed=true]{background:#ffd95a;color:var(--ink);border-color:#ffd95a}
+.wrap{max-width:1120px;margin:auto;padding:24px 20px 60px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px}
+nav{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:2px}
+nav button{display:flex;justify-content:space-between;gap:8px;text-align:left;background:none;border:0;border-left:4px solid var(--line);padding:9px 12px;font-weight:500;color:var(--sub);line-height:1.5}nav button.on{border-color:var(--brick);color:var(--ink);font-weight:700;background:#fff}nav i{font-style:normal;color:var(--ok);font-weight:700}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,4vw,38px);margin-bottom:24px}
+.k{display:inline;border:0;border-bottom:2px solid var(--brick);background:none;padding:0 4px;font-weight:700;color:var(--brick);line-height:1.5}.k.h{background:var(--mark);color:transparent;border-radius:4px 4px 0 0;user-select:none}.k.h *{color:transparent}.k.h:hover{background:#ffe883}
+.lab{border:2px solid var(--ink);border-radius:10px;margin:26px 0;overflow:hidden}.lab>h4{margin:0;background:var(--ink);color:#fff;padding:9px 18px;font-size:1.05rem}.lab>div{padding:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mt{margin-top:14px}
+.say{background:var(--bg);border-radius:8px;padding:11px 15px;margin-top:14px;font-weight:500}.say.good{background:#dcf1e3}.say.bad{background:#fbe3de}
+.small{font-size:.9rem;color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:.97rem}th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}thead th{background:var(--bg)}.scroll{overflow-x:auto;margin:14px 0}.scroll table{min-width:620px}
+.ck{border-top:1px solid var(--line);margin-top:30px;padding-top:6px}.q{margin:18px 0}.q>p{font-weight:700}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
+.opt{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.55;min-height:46px}.opt:hover:not(:disabled){border-color:var(--ink)}.opt.r{background:#dcf1e3;border-color:var(--ok);font-weight:700}.opt.w{background:#fbe3de;border-color:var(--O)}
+.ox{color:#b02a1f}.rd{color:#2450a8}.order{background:var(--bg);border-radius:8px;padding:12px 16px;font-weight:500}.half{border:2px solid;border-radius:10px;padding:14px}.go{background:var(--brick);color:#fff;border-color:var(--brick)}.go:hover:not(:disabled){background:#8c3626}.go[aria-pressed=true]{background:#fff;color:var(--brick)}@media(prefers-reduced-motion:no-preference){.flow{animation:fl .9s linear infinite}@keyframes fl{to{stroke-dashoffset:-23}}}svg text{font-family:inherit}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;align-items:start}
+input[type=range]{width:100%;height:36px;accent-color:var(--brick)}select{min-height:44px;border:1.5px solid var(--ink);border-radius:8px;padding:6px 10px;background:#fff;max-width:100%}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;font-weight:700}.u{border:2px solid var(--ink);border-radius:8px;padding:5px 11px;background:#fff;line-height:1.5}.j{color:#fff;background:var(--O);padding:2px 7px;font-size:.88rem;line-height:1.5}
+.base{width:46px;height:46px;border-radius:8px;border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:1.15rem;background:#fff;padding:0}.bA{background:#cfe8c4}.bT{background:#ffd9a8}.bU{background:#ffc1ce}.bC{background:#bcdcf7}.bG{background:#e0ccf3}
+footer{max-width:1120px;margin:auto;padding:0 20px 40px;color:var(--sub);font-size:.9rem}
+@media(max-width:820px){.wrap{display:block;padding:0 12px 40px}nav{flex-direction:row;overflow-x:auto;top:0;z-index:5;background:var(--bg);margin:0 -12px 14px;padding:8px 12px;gap:6px}nav button{white-space:nowrap;border-left:0;border-bottom:3px solid var(--line);padding:7px 10px}html{scroll-padding-top:66px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{body{background:#fff;font-size:11.5pt;line-height:1.6}header{background:none;color:#000;padding:0 0 8px}header p{color:#000}.tools,nav,.lab,footer,.noprint,.opt+p,.say{display:none!important}.wrap{display:block;padding:0;max-width:none}section{border:0;padding:0;margin:0 0 14px}h2,h3{break-after:avoid}.q,tr{break-inside:avoid}.k.h{background:none;color:transparent!important;border-bottom:1px solid #000}.opts{counter-reset:o}.opt{border:0;padding:0 6px;min-height:0}.opt::before{counter-increment:o;content:"(" counter(o,upper-alpha) ") "}#modeTip{display:none}th{white-space:nowrap}.opt.r,.opt.w{background:none;font-weight:400}.scroll{overflow:visible}.scroll table{min-width:0}}
+</style>
+</head>
+<body>
+<header><div><h1>氧化還原反應</h1><p>鐵為什麼會生鏽？電池為什麼有電？漂白水為什麼能漂白？背後都是同一件事：電子從一個物質跑到另一個物質。</p>
+<div class="tools"><button class="btn" id="mode"></button><button class="btn" onclick="print()">列印講義</button></div><p class="small" style="color:#d5e1e4" id="modeTip"></p></div></header>
+<div class="wrap"><nav id="nav" aria-label="章節"></nav><main id="main"></main></div>
+<footer>內容範圍參考高一必修化學「氧化還原反應」。模型與顏色為示意，反應與檢驗請依老師指導在實驗室進行。</footer>
+<script>
+const $ = id => document.getElementById(id), pick = a => a[Math.floor(Math.random() * a.length)];
+const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const KEY = 'redox_note_v1'; let S = { done: {}, best: 0, full: false };
+try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+/* {化學式} 自動加下標；[[重點]] 變成填空 */
+const fm = s => s.replace(/([A-Za-z\)\]])(\d+|n\b)/g, '$1<sub>$2</sub>');
+const tx = s => s.replace(/\{([^}]+)\}/g, (m, f) => fm(f)).replace(/\[\[(.+?)\]\]/g, (m, t) => `<button class="k" type="button">${t}</button>`);
+
+/* ========== 內容 ========== */
+const SEC = [
+  ['oxygen', '從「氧」來看', `
+<p>最早的定義只看氧：物質[[得到氧]]稱為<b class="ox">氧化</b>，物質[[失去氧]]稱為<b class="rd">還原</b>。</p>
+<div class="scroll"><table><thead><tr><th>反應</th><th>氧化（得到氧）</th><th>還原（失去氧）</th></tr></thead><tbody>
+<tr><td>2{Mg} + {O2} → 2{MgO}</td><td>[[Mg]]</td><td>{O2}（見第 2 節）</td></tr>
+<tr><td>{CuO} + {H2} → {Cu} + {H2O}</td><td>[[{H2}]]</td><td>[[CuO]]</td></tr>
+<tr><td>{Fe2O3} + 3{CO} → 2{Fe} + 3{CO2}</td><td>[[CO]]</td><td>[[{Fe2O3}]]</td></tr></tbody></table></div>
+<h3>快與慢的氧化</h3><ul><li>[[燃燒]]是劇烈的氧化，會發光發熱。</li><li>鐵[[生鏽]]、食物酸敗、呼吸作用是緩慢的氧化。</li></ul>
+<h3>煉鐵</h3><p>高爐中放入鐵礦（主要成分 {Fe2O3}）、煤焦和石灰石。煤焦燃燒後產生的[[一氧化碳]]，把氧化鐵[[還原]]成鐵。石灰石用來除去泥沙等雜質，形成爐渣。</p>
+<div class="lab"><h4>動手做：搶氧大賽</h4><div id="grab"></div></div>`],
+  ['electron', '從「電子」來看', `
+<p>有些反應沒有氧參與，例如 {Zn} + {Cu}²⁺ → {Zn}²⁺ + {Cu}。所以科學家改用電子來定義，適用範圍更廣：</p>
+<ul><li><b class="ox">氧化</b>：[[失去電子]]</li><li><b class="rd">還原</b>：[[得到電子]]</li></ul>
+<p>口訣：<b>失電子，氧化；得電子，還原。</b></p>
+<h3>拆成兩個半反應</h3>
+<div class="scroll"><table><tbody><tr><th class="ox">氧化半反應</th><td>{Zn} → {Zn}²⁺ + [[2 e⁻]]</td><td>鋅失去電子，慢慢溶解</td></tr><tr><th class="rd">還原半反應</th><td>{Cu}²⁺ + 2 e⁻ → [[Cu]]</td><td>銅離子得到電子，析出紅棕色的銅</td></tr></tbody></table></div>
+<h3>兩件重要的事</h3><ul><li>氧化與還原一定[[同時發生]]。有人失去電子，就有人得到。</li><li>失去的電子總數[[等於]]得到的電子總數。</li></ul>
+<p>再看 2{Mg} + {O2} → 2{MgO}：鎂變成 {Mg}²⁺，失去電子，是氧化。氧變成 {O}²⁻，得到電子，是[[還原]]。兩種定義的結果一致。</p>
+<div class="lab"><h4>動手做：電子收支平衡機</h4><div id="bal"></div></div>`],
+  ['agent', '氧化劑與還原劑', `
+<div class="scroll"><table><thead><tr><th></th><th>自己發生</th><th>電子</th><th>作用</th></tr></thead><tbody><tr><th class="rd">氧化劑</th><td>[[還原]]</td><td>[[得到]]</td><td>使別人氧化</td></tr><tr><th class="ox">還原劑</th><td>[[氧化]]</td><td>[[失去]]</td><td>使別人還原</td></tr></tbody></table></div>
+<p>名稱看的是它對[[別人]]做了什麼。氧化劑使別人氧化，自己則被還原。</p>
+<h3>常見的氧化劑與還原劑</h3><ul><li>氧化劑：[[氧氣]]、氯氣、雙氧水、次氯酸鈉（漂白水）、過錳酸鉀、濃硝酸</li><li>還原劑：[[活性大的金屬]]（鈉、鎂、鋅）、碳、一氧化碳、氫氣、維生素 C</li></ul>
+<div class="lab"><h4>動手做：誰是還原劑？</h4><div id="who"></div></div>
+<h3>不是每個反應都是氧化還原</h3><p>酸鹼中和（{HCl} + {NaOH} → {NaCl} + {H2O}）和沉澱反應（{AgNO3} + {NaCl} → {AgCl} + {NaNO3}）中，[[沒有電子得失]]，所以不是氧化還原反應。</p>`],
+  ['active', '金屬的活性', `
+<p>金屬越容易[[失去電子]]，活性越大，是越強的[[還原劑]]。</p>
+<p class="order">鉀 K ＞ 鈉 Na ＞ 鈣 Ca ＞ 鎂 Mg ＞ 鋁 Al ＞（碳 C）＞ 鋅 Zn ＞ 鐵 Fe ＞ 錫 Sn ＞ 鉛 Pb ＞（氫 H）＞ 銅 Cu ＞ 汞 Hg ＞ 銀 Ag ＞ 鉑 Pt ＞ 金 Au</p>
+<h3>用來預測反應</h3><ul><li>活性[[大]]的金屬，能把活性[[小]]的金屬從離子溶液中置換出來。</li><li>排在氫前面的金屬，能和稀鹽酸反應產生[[氫氣]]：{Zn} + 2{HCl} → {ZnCl2} + {H2}。</li><li>銅排在氫後面，和稀鹽酸[[不反應]]。</li><li>活性小的金屬（金、鉑）常以[[元素]]狀態存在自然界。</li></ul>
+<div class="lab"><h4>動手做：金屬泡在溶液裡</h4><div id="dip"></div></div>`],
+  ['life', '生活中的氧化還原', `
+<h3>電池</h3><p>電池把氧化和還原分在兩邊進行，讓電子經過[[導線]]流動，把[[化學能]]變成[[電能]]。在鋅銅電池中：</p>
+<ul><li>負極是[[鋅]]：{Zn} → {Zn}²⁺ + 2 e⁻（<b class="ox">氧化</b>）</li><li>正極是[[銅]]：{Cu}²⁺ + 2 e⁻ → {Cu}（<b class="rd">還原</b>）</li><li>電子由負極經導線流向正極，電流方向[[相反]]。</li><li>鹽橋中的離子移動，維持兩邊溶液的[[電中性]]，使電路接通。</li></ul>
+<div class="lab"><h4>動手做：接一個電池</h4><div id="cell"></div></div>
+<h3>生鏽與防鏽</h3><p>鐵生鏽需要[[氧氣]]和[[水]]。鹽分和酸會加快生鏽。防鏽的方法有塗漆、上油、電鍍，或鍍上活性較大的[[鋅]]，讓鋅先氧化來保護鐵。</p>
+<div class="lab"><h4>動手做：鐵釘生鏽實驗</h4><div id="rust"></div></div>
+<h3>漂白、消毒與保鮮</h3><ul><li>漂白水的有效成分是[[次氯酸鈉]] {NaClO}，是氧化劑，能破壞色素、殺死細菌。</li><li><b>漂白水不可以和酸性的鹽酸、廁所清潔劑混合</b>，會產生有毒的[[氯氣]]。</li><li>食品包裝中的脫氧劑多含[[鐵粉]]，先和氧氣反應，保護食物。暖暖包也利用鐵粉氧化[[放熱]]。</li><li>維生素 C、維生素 E 容易被氧化，常作為[[抗氧化劑]]，是還原劑。</li></ul>
+<h3>生物體</h3><p>光合作用把二氧化碳還原成葡萄糖，呼吸作用把葡萄糖氧化並釋放能量，兩者都是氧化還原反應。</p>`],
+  ['review', '總複習', `
+<div class="scroll"><table><thead><tr><th></th><th>氧</th><th>電子</th><th>扮演的角色</th></tr></thead><tbody><tr><th class="ox">氧化</th><td>[[得到]]</td><td>[[失去]]</td><td>這個物質是[[還原劑]]</td></tr><tr><th class="rd">還原</th><td>[[失去]]</td><td>[[得到]]</td><td>這個物質是[[氧化劑]]</td></tr></tbody></table></div>
+<p>判斷步驟：先看有沒有氧的得失；沒有氧時，看哪個原子變成帶[[正電]]（失去電子，氧化），哪個離子變回元素。</p>
+<p class="small">高二、高三會再學「氧化數」，用它可以判斷更複雜的反應。</p>
+<div class="noprint"><h3>總複習測驗</h3><div id="final"></div></div>`]
+];
+const Q = [
+  ['oxygen', '反應 {CuO} + {H2} → {Cu} + {H2O} 中，哪一個物質被還原？', ['{CuO}', '{H2}', '{Cu}', '{H2O}'], '{CuO} 失去氧變成 {Cu}，被還原。{H2} 得到氧變成 {H2O}，被氧化。'],
+  ['oxygen', '下列哪一個是緩慢的氧化？', ['鐵釘生鏽', '紙張燃燒', '冰塊融化', '食鹽溶於水'], '生鏽是鐵和氧氣、水慢慢反應。燃燒是劇烈的氧化，融化和溶解是物理變化。'],
+  ['oxygen', '高爐煉鐵時，把 {Fe2O3} 還原成鐵的主要是哪一種物質？', ['一氧化碳', '二氧化碳', '石灰石', '氮氣'], '{Fe2O3} + 3{CO} → 2{Fe} + 3{CO2}。一氧化碳奪走氧化鐵中的氧。'],
+  ['electron', '從電子的角度來看，「氧化」是指什麼？', ['失去電子', '得到電子', '得到質子', '失去中子'], '失去電子是氧化，得到電子是還原。'],
+  ['electron', '反應 {Zn} + {Cu}²⁺ → {Zn}²⁺ + {Cu} 中，每 1 個鋅原子失去幾個電子？', ['2 個', '1 個', '3 個', '4 個'], '{Zn} 變成 {Zn}²⁺，失去 2 個電子，剛好給 1 個 {Cu}²⁺。'],
+  ['electron', '關於氧化與還原，下列敘述何者正確？', ['兩者一定同時發生', '可以只發生氧化', '還原一定先發生', '兩者不可能在同一個反應中'], '電子有人失去，就必須有人得到，所以一定同時發生。'],
+  ['agent', '氧化劑在反應中會怎麼樣？', ['得到電子，自己被還原', '失去電子，自己被氧化', '失去電子，自己被還原', '不參與反應'], '氧化劑使別人氧化，自己得到電子，被還原。'],
+  ['agent', '反應 2{Na} + {Cl2} → 2{NaCl} 中，還原劑是哪一個？', ['{Na}', '{Cl2}', '{NaCl}', '沒有還原劑'], '{Na} 變成 {Na}⁺，失去電子，是還原劑。{Cl2} 得到電子，是氧化劑。'],
+  ['agent', '下列哪一個<u>不是</u>氧化還原反應？', ['{HCl} + {NaOH} → {NaCl} + {H2O}', '2{Mg} + {O2} → 2{MgO}', '{Zn} + 2{HCl} → {ZnCl2} + {H2}', '{Fe} + {CuSO4} → {FeSO4} + {Cu}'], '酸鹼中和沒有電子得失。其他三個都有金屬失去電子。'],
+  ['active', '把銅片放入下列哪一種溶液，會有明顯的反應？', ['硝酸銀溶液', '硫酸鋅溶液', '硫酸鎂溶液', '稀鹽酸'], '銅的活性比銀大，能把銀置換出來。銅的活性比鋅、鎂、氫小，所以和其他三種都不反應。'],
+  ['active', '鐵釘放入硫酸銅溶液，一段時間後會看到什麼？', ['表面出現紅棕色的銅', '產生大量氧氣', '溶液的藍色變深', '沒有變化'], '鐵的活性比銅大，{Fe} + {Cu}²⁺ → {Fe}²⁺ + {Cu}。{Cu}²⁺ 減少，藍色會變淡。'],
+  ['active', '下列金屬中，哪一個是最強的還原劑？', ['鎂', '鐵', '銅', '銀'], '活性越大，越容易失去電子，還原能力越強。鎂的活性最大。'],
+  ['life', '鋅銅電池放電時，電子在導線中怎麼流動？', ['由鋅流向銅', '由銅流向鋅', '由鹽橋流向銅', '在溶液中流動'], '鋅失去電子，是負極。電子經過導線流向銅（正極）。溶液和鹽橋中移動的是離子。'],
+  ['life', '漂白水和鹽酸類清潔劑混合，會產生哪一種有毒氣體？', ['氯氣', '氧氣', '氫氣', '二氧化碳'], '次氯酸鈉遇到酸會產生有毒的氯氣，絕對不可以混合使用。'],
+  ['life', '鐵製品鍍鋅可以防鏽，即使刮傷了仍有保護效果，原因是什麼？', ['鋅的活性比鐵大，先被氧化', '鋅的活性比鐵小，不會反應', '鋅可以吸收水分', '鋅會變成鐵'], '鋅比鐵容易失去電子，會先被氧化，代替鐵犧牲。'],
+  ['x', '反應 2{Al} + {Fe2O3} → {Al2O3} + 2{Fe} 中，氧化劑是哪一個？', ['{Fe2O3}', '{Al}', '{Al2O3}', '{Fe}'], '{Fe2O3} 失去氧，被還原，所以是氧化劑。{Al} 得到氧，是還原劑。'],
+  ['x', '2 個 {Ag}⁺ 變成 2 個 {Ag}，共得到 2 個電子。需要幾個 {Cu} 原子來提供？', ['1 個', '2 個', '4 個', '3 個'], '每個 {Cu} 變成 {Cu}²⁺ 失去 2 個電子，所以 1 個就夠：{Cu} + 2{Ag}⁺ → {Cu}²⁺ + 2{Ag}。'],
+  ['x', '鎂帶可以在二氧化碳中繼續燃燒：2{Mg} + {CO2} → 2{MgO} + {C}。這說明了什麼？', ['鎂對氧的活性比碳大', '碳對氧的活性比鎂大', '二氧化碳是還原劑', '鎂被還原'], '鎂能奪走 {CO2} 中的氧，所以活性比碳大。鎂被氧化，{CO2} 是氧化劑。'],
+  ['x', '切開的蘋果塗上檸檬汁，比較不容易變褐色，原因與哪一項有關？', ['維生素 C 先被氧化', '檸檬汁是氧化劑', '檸檬汁含有鐵粉', '蘋果得到氧氣'], '維生素 C 是還原劑，會先和氧氣作用；檸檬汁的酸也會降低酵素的活性。'],
+  ['x', '暖暖包打開後會發熱，主要是哪一種反應？', ['鐵粉的氧化', '鐵粉的還原', '食鹽的溶解', '水的蒸發'], '鐵粉和空氣中的氧氣反應，放出熱量。其中的食鹽和水用來加快反應。'],
+  ['x', '金、鉑可以在自然界中以元素狀態存在，原因是什麼？', ['活性小，不易被氧化', '活性大，容易被氧化', '容易失去電子', '是很強的還原劑'], '活性小的金屬不容易失去電子，所以不容易形成化合物。'],
+  ['x', '下列哪一組防鏽方法的原理是「隔絕空氣和水」？', ['塗漆與上油', '加入食鹽與醋', '加熱與通氧氣', '泡在海水中'], '塗漆、上油讓鐵接觸不到氧氣和水。鹽和酸反而會加快生鏽。'],
+  ['x', '{Mg} + 2{H}⁺ → {Mg}²⁺ + {H2} 的反應中，哪一個被還原？', ['{H}⁺', '{Mg}', '{Mg}²⁺', '{H2}'], '{H}⁺ 得到電子變成 {H2}，被還原，是氧化劑。']
+];
+
+/* ========== 版面 ========== */
+$('main').innerHTML = SEC.map(([id, t, b], i) => `<section id="${id}" aria-labelledby="h-${id}"><h2 id="h-${id}">${i + 1}　${t}</h2>${tx(b)}${id === 'review' ? '' : `<div class="ck"><h3>隨堂檢核</h3><div id="ck-${id}"></div></div>`}</section>`).join('');
+$('nav').innerHTML = SEC.map(([id, t], i) => `<button data-s="${id}"><span>${i + 1} ${t}</span><i></i></button>`).join('');
+$('nav').onclick = e => { const b = e.target.closest('button'); if (b) $(b.dataset.s).scrollIntoView(); };
+const ticks = () => $('nav').querySelectorAll('button').forEach(b => b.querySelector('i').textContent = b.dataset.s === 'review' ? S.best ? S.best + ' 分' : '' : S.done[b.dataset.s] ? '✓' : '');
+ticks();
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $('nav').querySelectorAll('button').forEach(b => { const on = b.dataset.s === e.target.id; b.classList.toggle('on', on); if (on && innerWidth < 821) $('nav').scrollTo({ left: b.offsetLeft - 20 }); }); }), { rootMargin: '-20% 0px -70% 0px' });
+document.querySelectorAll('section').forEach(s => spy.observe(s));
+
+/* 填空 */
+function setK(b, show) { b.classList.toggle('h', !show); if (show) b.removeAttribute('aria-label'); else b.setAttribute('aria-label', '填空，點一下顯示答案'); }
+function setMode() { document.querySelectorAll('.k').forEach(b => setK(b, S.full)); $('mode').textContent = S.full ? '改成填空版' : '顯示全部答案'; $('mode').setAttribute('aria-pressed', S.full); $('modeTip').textContent = S.full ? '目前是教師版：重點全部顯示，列印時也會印出答案。' : '目前是填空版：先想一想，再點黃色空格看答案。列印時會留空白給學生填寫。'; }
+$('mode').onclick = () => { S.full = !S.full; save(); setMode(); };
+$('main').addEventListener('click', e => { const b = e.target.closest('.k'); if (b) setK(b, b.classList.contains('h')); });
+setMode();
+
+/* 題目元件 */
+function ask(box, qs, onEnd) {
+  let n = 0, ok = 0; box.innerHTML = '';
+  qs.forEach(([, q, o, w], i) => {
+    const d = document.createElement('div'); d.className = 'q'; d.innerHTML = `<p>${i + 1}. ${tx(q)}</p><div class="opts"></div>`;
+    const os = shuf(o.map((t, k) => [t, k === 0])), g = d.lastChild;
+    os.forEach(([t, r]) => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = tx(t); b.dataset.r = r ? 1 : 0; b.onclick = () => {
+      [...g.children].forEach(x => { x.disabled = true; if (x.dataset.r === '1') x.classList.add('r'); }); if (!r) b.classList.add('w'); n++; if (r) ok++;
+      const s = document.createElement('div'); s.className = 'say ' + (r ? 'good' : 'bad'); s.setAttribute('role', 'status'); s.innerHTML = `<b>${r ? '答對了。' : '再想想。'}</b>${tx(w)}`; d.append(s); if (n === qs.length) onEnd(ok);
+    }; g.append(b); }); box.append(d);
+  });
+}
+SEC.forEach(([id]) => { const b = $('ck-' + id); if (b) ask(b, Q.filter(q => q[0] === id), () => { S.done[id] = 1; save(); ticks(); }); });
+function finalQuiz() {
+  ask($('final'), shuf(Q).slice(0, 10), ok => { const sc = ok * 10; S.best = Math.max(S.best, sc); save(); ticks(); const d = document.createElement('div'); d.className = 'say ' + (sc >= 80 ? 'good' : ''); d.innerHTML = `<b>${sc} 分</b>（答對 ${ok} / 10 題）。${sc >= 80 ? '這一章的重點掌握得很好。' : '回頭看看答錯的章節，再試一次。'}<div class="mt"><button class="btn" onclick="finalQuiz();$('final').scrollIntoView()">換一組題目</button></div>`; $('final').append(d); d.scrollIntoView({ block: 'center' }); });
+}
+finalQuiz();
+
+/* ========== 動手做 ========== */
+const pill = (a, k, fn) => a.map((t, i) => `<button class="btn" aria-pressed="${i === k}" onclick="${fn}(${i})">${t}</button>`).join('');
+/* 1 搶氧 */
+const GA = ['鎂 Mg', '鋁 Al', '碳 C', '鐵 Fe', '銅 Cu'], GO = ['{MgO}', '{CO2}', '{Fe2O3}', '{CuO}'];
+const GR = { '0-1': '2{Mg} + {CO2} → 2{MgO} + {C}', '0-2': '3{Mg} + {Fe2O3} → 3{MgO} + 2{Fe}', '0-3': '{Mg} + {CuO} → {MgO} + {Cu}', '1-1': '4{Al} + 3{CO2} → 2{Al2O3} + 3{C}', '1-2': '2{Al} + {Fe2O3} → {Al2O3} + 2{Fe}', '1-3': '2{Al} + 3{CuO} → {Al2O3} + 3{Cu}', '2-2': '3{C} + 2{Fe2O3} → 4{Fe} + 3{CO2}', '2-3': '{C} + 2{CuO} → 2{Cu} + {CO2}', '3-3': '2{Fe} + 3{CuO} → {Fe2O3} + 3{Cu}' };
+let gr = { a: 0, o: 3, log: {} };
+const grA = i => { gr.a = i; drawGrab(); }, grO = i => { gr.o = i; drawGrab(); };
+function grGo() { gr.log[gr.a + '-' + gr.o] = 1; drawGrab(); }
+function drawGrab() {
+  const k = gr.a + '-' + gr.o, r = GR[k], did = gr.log[k], own = [0, null, 1, 2, 3].indexOf(gr.o) === gr.a, el = GA[gr.a].split(' ')[1], n = GO[gr.o];
+  $('grab').innerHTML = `<p>挑戰者：</p><div class="row">${pill(GA, gr.a, 'grA')}</div><p class="mt">想搶走誰的氧？</p><div class="row">${pill(GO.map(tx), gr.o, 'grO')}</div><button class="btn mt go" onclick="grGo()" ${did ? 'disabled' : ''}>高溫加熱</button>
+  <div class="say ${did ? r ? 'good' : '' : ''}" role="status">${!did ? '先猜猜看搶不搶得到。' : r ? `<b style="font-size:1.15rem">${tx(r)}</b><br>${el} 得到氧，<b class="ox">被氧化</b>；${tx(n)} 失去氧，<b class="rd">被還原</b>。` : own ? `這本來就是${GA[gr.a].split(' ')[0]}的氧化物，不會再反應。` : gr.a === 2 && gr.o === 0 ? '搶不到。鎂對氧的活性比碳大。' : `搶不到。${GA[gr.a].split(' ')[0]}對氧的活性比較小。`}</div>
+  <p class="small">已試 ${Object.keys(gr.log).length} / 20 組。對氧的活性：鎂 ＞ 鋁 ＞ 碳 ＞ 鐵 ＞ 銅。活性大的才能搶走活性小的氧。</p>`;
+}
+/* 2 電子收支 */
+const ME = [['Mg', 2], ['Al', 3], ['Zn', 2], ['Fe', 2], ['Cu', 2], ['Ag', 1]], IO = [[4, 2], [5, 1], [2, 2]], ch = n => (n > 1 ? '⁰¹²³'[n] : '') + '⁺'; let eb = { m: 0, x: 0, a: 1, b: 1 };
+const ebM = i => { eb = { ...eb, m: i, a: 1, b: 1 }; drawBal(); }, ebX = i => { eb = { ...eb, x: i, a: 1, b: 1 }; drawBal(); }, ebS = (k, d) => { eb[k] = Math.max(1, Math.min(6, eb[k] + d)); drawBal(); };
+function drawBal() {
+  const [M, n] = ME[eb.m], [xi, m] = IO[eb.x], X = ME[xi][0], can = eb.m < xi, L = eb.a * n, G = eb.b * m, g = (a, b) => b ? g(b, a % b) : a, ok = L === G, min = g(eb.a, eb.b) === 1, c = k => k > 1 ? k : '';
+  const st = (k, v, t) => `<span class="row" style="gap:6px;display:inline-flex"><button class="btn" aria-label="${t}減一" onclick="ebS('${k}',-1)">−</button><b style="font-size:1.3rem;min-width:1.2em;text-align:center">${v}</b><button class="btn" aria-label="${t}加一" onclick="ebS('${k}',1)">+</button></span>`;
+  const dots = (k, c) => `<div style="display:flex;flex-wrap:wrap;gap:5px;min-height:26px">${`<i style="width:24px;height:24px;border-radius:50%;background:${c};color:#fff;font:700 12px/24px sans-serif;text-align:center">e⁻</i>`.repeat(k)}</div>`;
+  $('bal').innerHTML = `<p>失去電子的金屬：</p><div class="row">${pill(ME.slice(0, 5).map(a => a[0]), eb.m, 'ebM')}</div><p class="mt">得到電子的離子：</p><div class="row">${pill(IO.map(a => ME[a[0]][0] + ch(a[1])), eb.x, 'ebX')}</div>` + (can ? `
+  <div class="two mt"><div class="half" style="border-color:var(--O)"><b class="ox">氧化</b>　${M} → ${M}${ch(n)} + ${n} e⁻<div class="mt">個數 ${st('a', eb.a, M)}</div><p class="small">共失去 ${L} 個電子</p>${dots(L, 'var(--O)')}</div>
+  <div class="half" style="border-color:var(--N)"><b class="rd">還原</b>　${X}${ch(m)} + ${m > 1 ? m + ' ' : ''}e⁻ → ${X}<div class="mt">個數 ${st('b', eb.b, X + '離子')}</div><p class="small">共得到 ${G} 個電子</p>${dots(G, 'var(--N)')}</div></div>
+  <div class="say ${ok && min ? 'good' : ''}" role="status">${ok ? min ? `收支平衡！全反應：<b style="font-size:1.15rem">${c(eb.a)}${M} + ${c(eb.b)}${X}${ch(m)} → ${c(eb.a)}${M}${ch(n)} + ${c(eb.b)}${X}</b>` : '電子數相等了，但還可以約分成更簡單的比例。' : L > G ? '失去的比較多，電子沒有人接收。' : '得到的比較多，電子不夠用。'}</div>` : `<div class="say bad" role="status">${M === X ? `${M} 和 ${X}${ch(m)} 是同一種金屬，沒有淨反應。` : `${M} 的活性比 ${X} 小，不會把電子給 ${X}${ch(m)}。換一組試試。`}</div>`);
+}
+/* 3 誰是還原劑 */
+const WH = [['2{Mg} + {O2} → 2{MgO}', 'Mg', 'O2', '鎂失去電子變成 {Mg}²⁺'], ['{CuO} + {H2} → {Cu} + {H2O}', 'H2', 'CuO', '氫氣得到氧變成水'], ['{Fe2O3} + 3{CO} → 2{Fe} + 3{CO2}', 'CO', 'Fe2O3', '一氧化碳得到氧變成二氧化碳'], ['2{Na} + {Cl2} → 2{NaCl}', 'Na', 'Cl2', '鈉失去電子變成 {Na}⁺'], ['{Cu} + 2{AgNO3} → {Cu(NO3)2} + 2{Ag}', 'Cu', 'AgNO3', '銅失去電子變成 {Cu}²⁺'], ['2{Al} + {Fe2O3} → {Al2O3} + 2{Fe}', 'Al', 'Fe2O3', '鋁得到氧變成氧化鋁'], ['{Mg} + 2{HCl} → {MgCl2} + {H2}', 'Mg', 'HCl', '鎂失去電子變成 {Mg}²⁺'], ['{Zn} + {CuSO4} → {ZnSO4} + {Cu}', 'Zn', 'CuSO4', '鋅失去電子變成 {Zn}²⁺']];
+let wh; function whoNew() { wh = { d: shuf(WH).map(x => [...x, Math.random() < .5, Math.random() < .5]), i: 0, ok: 0, m: '' }; drawWho(); }
+function whoGo(k) { const q = wh.d[wh.i++], r = (k === 'r') === q[4]; if (r) wh.ok++; wh.m = `<div class="say ${r ? 'good' : 'bad'}" role="status"><b>${r ? '對。' : '不對。'}</b>${tx(q[0])}：${tx(q[3])}，所以 ${fm(q[1])} 是還原劑，${fm(q[2])} 是氧化劑。</div>`; drawWho(); }
+function drawWho() {
+  const e = wh.i >= wh.d.length, q = wh.d[wh.i]; let b = e ? [] : [[q[1], 'r'], [q[2], 'o']]; if (!e && q[5]) b.reverse();
+  $('who').innerHTML = `<p class="small">第 ${Math.min(wh.i + 1, 8)} / 8 題，答對 ${wh.ok} 題</p>${e ? '<p style="font-size:1.4rem;font-weight:700;text-align:center">完成！</p><div class="row" style="justify-content:center"><button class="btn" onclick="whoNew()">再玩一次</button></div>' : `<p style="font-size:1.35rem;font-weight:700;text-align:center">${tx(q[0])}</p><p style="text-align:center">哪一個是<b class="${q[4] ? 'ox' : 'rd'}">${q[4] ? '還原劑' : '氧化劑'}</b>？</p><div class="row" style="justify-content:center">${b.map(([t, k]) => `<button class="btn" style="min-width:110px" onclick="whoGo('${k}')">${fm(t)}</button>`).join('')}</div>`}${wh.m}`;
+}
+/* 4 金屬與溶液 */
+const DM = [['鎂片', 0, '#c9ced1'], ['鋅片', 2, '#a9b3b8'], ['鐵片', 3, '#8b9296'], ['銅片', 4, '#c4713a']], DS = [['硫酸鋅', 2, '#f1f6f7', 'ZnSO4'], ['硫酸銅', 4, '#6cb5ea', 'CuSO4'], ['硝酸銀', 5, '#f1f6f7', 'AgNO3'], ['稀鹽酸', 3.5, '#f4f7ee', 'HCl']];
+let dp = { m: 1, s: 1, log: {} }; const dpM = i => { dp.m = i; drawDip(); }, dpS = i => { dp.s = i; drawDip(); };
+function dipGo() { dp.log[dp.m + '-' + dp.s] = 1; drawDip(); }
+const dipOk = (m, s) => DM[m][1] < DS[s][1];
+function dipEq(m, s) { const [M, n] = ME[DM[m][1]]; if (s === 3) return `${M} + 2H⁺ → ${M}²⁺ + {H2}`; const [X, k] = ME[DS[s][1]]; return k === 1 ? `${M} + 2${X}⁺ → ${M}²⁺ + 2${X}` : `${M} + ${X}²⁺ → ${M}²⁺ + ${X}`; }
+function drawDip() {
+  const did = dp.log[dp.m + '-' + dp.s], r = dipOk(dp.m, dp.s), on = did && r, sol = on && dp.s === 1 ? '#cfe7f6' : on && dp.m === 3 ? '#a9d4f0' : DS[dp.s][2], dep = [['#9aa4a8', '灰色的鋅'], ['#a4542a', '紅棕色的銅'], ['#6f777b', '灰黑色的銀']][dp.s];
+  const bub = Array.from({ length: 14 }, (_, i) => `<circle cx="${92 + (i * 37) % 76}" cy="${205 - (i * 29) % 130}" r="${3 + i % 3}" fill="#fff" stroke="#6b7d83"/>`).join('');
+  $('dip').innerHTML = `<div class="row">${pill(DM.map(a => a[0]), dp.m, 'dpM')}</div><div class="row mt">${pill(DS.map(a => a[0]), dp.s, 'dpS')}</div>
+  <div class="two mt"><svg viewBox="0 0 260 250" style="height:240px;display:block;margin:auto" role="img" aria-label="${DM[dp.m][0]}放入${DS[dp.s][0]}溶液"><path d="M42 80H218V225q0 12 -12 12H54q-12 0 -12 -12Z" fill="${sol}"/><rect x="110" y="20" width="40" height="190" fill="${DM[dp.m][2]}" stroke="#1d2a2f" stroke-width="2.5"/>${on && dep ? `<path d="M106 84h48v126h-48Z" fill="${dep[0]}" stroke="#1d2a2f" stroke-width="2"/>${[0, 1, 2, 3, 4, 5, 6].map(i => `<circle cx="${i % 2 ? 103 : 157}" cy="${96 + i * 17}" r="7" fill="${dep[0]}"/>`).join('')}` : ''}${on && dp.s === 3 ? bub : ''}<path d="M42 40V225q0 12 12 12H206q12 0 12 -12V40" fill="none" stroke="#1d2a2f" stroke-width="5" stroke-linecap="round"/></svg>
+  <div><button class="btn go" onclick="dipGo()" ${did ? 'disabled' : ''}>${did ? '已放入' : '放入溶液'}</button><div class="say ${on ? 'good' : ''}" role="status">${!did ? '先比較活性，預測會不會反應。' : on ? `${dp.s === 3 ? '產生氫氣氣泡' : '表面析出' + dep[1]}${dp.s === 1 ? '，藍色變淡' : dp.m === 3 ? '，溶液漸漸變藍' : ''}。<br><b>${tx(dipEq(dp.m, dp.s))}</b>` : DM[dp.m][1] === DS[dp.s][1] ? '同一種金屬，沒有明顯變化。' : `沒有反應。${DM[dp.m][0][0]}的活性比${dp.s === 3 ? '氫' : DS[dp.s][0].slice(-1)}小。`}</div></div></div>
+  <div class="scroll"><table><thead><tr><th>紀錄表</th>${DS.map(a => `<th>${a[0]}</th>`).join('')}</tr></thead><tbody>${DM.map((a, i) => `<tr><th>${a[0]}</th>${DS.map((_, j) => `<td>${dp.log[i + '-' + j] ? dipOk(i, j) ? '<b style="color:var(--ok)">● 反應</b>' : '不反應' : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="small">完成 ${Object.keys(dp.log).length} / 16 格。反應最多的金屬，活性最大。</p>`;
+}
+/* 5 電池 */
+const CN = [['鎂', 'Mg', -2.37], ['鋅', 'Zn', -.76], ['鐵', 'Fe', -.44]], CP = [['銅', 'Cu', .34, 2, '#c4713a', '#9fd0f0'], ['銀', 'Ag', .8, 1, '#c9ced1', '#eef4f5']]; let ce = { n: 1, p: 0, w: 0, b: 0 };
+const ceN = i => { ce.n = i; drawCell(); }, ceP = i => { ce.p = i; drawCell(); }, ceT = k => { ce[k] ^= 1; drawCell(); };
+function drawCell() {
+  const a = CN[ce.n], c = CP[ce.p], on = ce.w && ce.b, v = (c[2] - a[2]).toFixed(2), e = c[3] === 1;
+  $('cell').innerHTML = `<div class="two"><div><p>負極金屬</p><div class="row">${pill(CN.map(x => x[0]), ce.n, 'ceN')}</div></div><div><p>正極金屬</p><div class="row">${pill(CP.map(x => x[0]), ce.p, 'ceP')}</div></div></div>
+  <div class="row mt"><button class="btn go" aria-pressed="${!!ce.w}" onclick="ceT('w')">${ce.w ? '拆掉導線' : '接上導線'}</button><button class="btn go" aria-pressed="${!!ce.b}" onclick="ceT('b')">${ce.b ? '拿掉鹽橋' : '放入鹽橋'}</button></div>
+  <svg class="mt" viewBox="0 0 620 340" style="width:100%;display:block" role="img" aria-label="${a[0]}${c[0]}電池，${on ? '燈泡亮起' : '沒有電流'}">
+  ${ce.w ? `<path d="M170 110V46H274M346 46H450V110" fill="none" stroke="#1d2a2f" stroke-width="5"/>${on ? '<path class="flow" d="M170 110V46H450V110" fill="none" stroke="#ffd95a" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 22"/>' : ''}` : ''}
+  <circle cx="310" cy="46" r="34" fill="${on ? '#ffe98a' : '#eef1f2'}" stroke="#1d2a2f" stroke-width="4"/><text x="310" y="53" text-anchor="middle" font-size="18" font-weight="700">${on ? v + ' V' : '0 V'}</text>
+  <path d="M72 190H268V300q0 14 -14 14H86q-14 0 -14 -14Z" fill="#eef4f5"/><path d="M352 190H548V300q0 14 -14 14H366q-14 0 -14 -14Z" fill="${c[5]}"/>
+  ${ce.b ? '<path d="M232 240V160H388V240" fill="none" stroke="#1d2a2f" stroke-width="30"/><path d="M232 240V160H388V240" fill="none" stroke="#f6ecd0" stroke-width="24"/><text x="310" y="166" text-anchor="middle" font-size="16" font-weight="700">鹽橋</text>' : ''}
+  <rect x="152" y="108" width="36" height="175" fill="#a9b3b8" stroke="#1d2a2f" stroke-width="3"/><rect x="432" y="108" width="36" height="175" fill="${c[4]}" stroke="#1d2a2f" stroke-width="3"/><text x="170" y="150" text-anchor="middle" font-weight="900" font-size="18">${a[1]}</text><text x="450" y="150" text-anchor="middle" font-weight="900" font-size="18">${c[1]}</text>
+  <path d="M72 150V300q0 14 14 14H254q14 0 14 -14V150M352 150V300q0 14 14 14H534q14 0 14 -14V150" fill="none" stroke="#1d2a2f" stroke-width="5" stroke-linecap="round"/>
+  <text x="112" y="250" text-anchor="middle" font-size="17" font-weight="700">${a[1]}²⁺</text><text x="510" y="250" text-anchor="middle" font-size="17" font-weight="700">${c[1]}${e ? '⁺' : '²⁺'}</text><text x="92" y="134" font-size="17" font-weight="900" fill="#b02a1f">負極</text><text x="490" y="134" font-size="17" font-weight="900" fill="#2450a8">正極</text></svg>
+  <div class="say ${on ? 'good' : ''}" role="status">${on ? `燈亮了！電子由${a[0]}經導線流向${c[0]}。<br><b class="ox">負極氧化</b>：${a[1]} → ${a[1]}²⁺ + 2 e⁻<br><b class="rd">正極還原</b>：${c[1]}${e ? '⁺ + e⁻' : '²⁺ + 2 e⁻'} → ${c[1]}` : ce.w ? '少了鹽橋，兩邊溶液的電荷無法平衡，電路不通。' : ce.b ? '少了導線，電子沒有路可以走。' : '接上導線和鹽橋，讓燈泡亮起來。'}</div><p class="small">電壓是濃度 1 M、25 °C 時的理論值。兩種金屬的活性差越大，電壓越大。</p>`;
+}
+/* 5 生鏽 */
+const RU = [['乾燥空氣', '放乾燥劑', 0, 0], ['煮沸過的水', '上面蓋油，沒有氧氣', 0, 1], ['水和空氣', '一般情況', .45, 1], ['食鹽水和空氣', '像海邊', 1.2, 1], ['鍍鋅鐵釘', '泡在水中', 0, 1]]; let rd = 0;
+function drawRust() { $('rust').innerHTML = `<label>經過 <b id="rdv"></b> 天<input id="rr" type="range" min="0" max="14" value="${rd}"></label><div id="ro"></div>`; $('rr').oninput = e => { rd = +e.target.value; rustOut(); }; rustOut(); }
+function rustOut() {
+  $('rdv').textContent = rd;
+  $('ro').innerHTML = `<div class="scroll"><svg viewBox="0 0 700 290" style="width:100%;min-width:620px;display:block" role="img" aria-label="五支試管中的鐵釘，第 ${rd} 天">${RU.map(([t, u, k, w], i) => { const x = 70 + i * 140, q = Math.min(1, rd / 14 * k), n = Math.round(q * 24); return `<path d="M${x - 27} 95V190a27 27 0 0 0 54 0V95Z" fill="${w ? '#dceff7' : '#fff'}"/>${i === 1 ? `<rect x="${x - 27}" y="80" width="54" height="16" fill="#f2d568"/>` : ''}<path d="M${x - 11} 70h22v7h-7V185l-4 14l-4 -14V77h-7Z" fill="${i === 4 ? '#d3dadd' : '#8b9296'}" stroke="#1d2a2f" stroke-width="1.5"/>${Array.from({ length: n }, (_, j) => `<circle cx="${x + ((j * 7) % 13) - 6}" cy="${98 + (j * 41) % 93}" r="${4 + q * 3}" fill="#b4511f" opacity=".85"/>`).join('')}<path d="M${x - 29} 30V190a29 29 0 0 0 58 0V30M${x - 38} 30H${x + 38}" fill="none" stroke="#1d2a2f" stroke-width="4" stroke-linecap="round"/><text x="${x}" y="246" text-anchor="middle" font-size="16" font-weight="700">${t}</text><text x="${x}" y="269" text-anchor="middle" font-size="13" fill="#4a5f66">${u}</text>`; }).join('')}</svg></div>
+  <div class="say" role="status">${rd < 4 ? '往右拉，看看哪一支先生鏽。' : rd < 10 ? '食鹽水中的鐵釘鏽得最快，其次是一般的水和空氣。' : '缺少水或氧氣的鐵釘幾乎沒有生鏽，所以兩者缺一不可。鍍鋅的鐵釘由鋅先氧化，鐵受到保護。'}</div><p class="small">示意模擬，實際速度會隨溫度和鐵釘材質而不同。</p>`;
+}
+drawGrab(); drawBal(); whoNew(); drawDip(); drawCell(); drawRust();
+
+</script>
+<p id="hits" style="text-align:center;color:#536c79">瀏覽次數：讀取中</p><script>fetch("/api/count?id=redox",{method:"POST",cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(c=>document.getElementById("hits").textContent="本檔瀏覽次數："+c.redox).catch(()=>document.getElementById("hits").textContent="瀏覽計數暫時無法使用")</script>
+</body>
+</html>
