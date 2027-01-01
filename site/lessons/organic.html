@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>常見的有機化合物｜高一化學互動講義</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* 元素用分子模型的標準色：碳黑、氧紅、氮藍、硫黃、磷橘、氫白 */
+:root{--bg:#eef4f5;--card:#fff;--ink:#1d2a2f;--sub:#4a5f66;--line:#c9d7da;--brick:#a84632;--C:#3a4145;--O:#d23b2e;--N:#2f62c9;--S:#e2b714;--P:#e57a1a;--ok:#1f7a45;--mark:#fff3b8}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.85 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+h1,h2{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:900;line-height:1.35;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.9rem,5vw,2.9rem)}h2{font-size:clamp(1.5rem,3.6vw,2rem)}h3{font-size:1.15rem;font-weight:700;margin:1.8em 0 .4em;line-height:1.5}
+p{margin:.5em 0}ul{margin:.4em 0;padding-left:1.3em}li{margin:.25em 0}sub,sup{line-height:0;font-size:.72em}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default}
+:focus-visible{outline:3px solid #1b6fd1;outline-offset:2px}
+header{background:var(--ink);color:#fff;padding:34px 20px 30px}header>div{max-width:1120px;margin:auto}header p{color:#d5e1e4;max-width:44em}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:8px;padding:8px 16px;font-weight:700;line-height:1.5;min-height:44px}.btn:hover:not(:disabled){background:#e4edef}.btn[aria-pressed=true]{background:var(--ink);color:#fff}.btn:disabled{opacity:.45}
+header .btn{border-color:#fff}header .btn[aria-pressed=true]{background:#ffd95a;color:var(--ink);border-color:#ffd95a}
+.wrap{max-width:1120px;margin:auto;padding:24px 20px 60px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px}
+nav{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:2px}
+nav button{display:flex;justify-content:space-between;gap:8px;text-align:left;background:none;border:0;border-left:4px solid var(--line);padding:9px 12px;font-weight:500;color:var(--sub);line-height:1.5}nav button.on{border-color:var(--brick);color:var(--ink);font-weight:700;background:#fff}nav i{font-style:normal;color:var(--ok);font-weight:700}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,4vw,38px);margin-bottom:24px}
+.k{display:inline;border:0;border-bottom:2px solid var(--brick);background:none;padding:0 4px;font-weight:700;color:var(--brick);line-height:1.5}.k.h{background:var(--mark);color:transparent;border-radius:4px 4px 0 0;user-select:none}.k.h *{color:transparent}.k.h:hover{background:#ffe883}
+.lab{border:2px solid var(--ink);border-radius:10px;margin:26px 0;overflow:hidden}.lab>h4{margin:0;background:var(--ink);color:#fff;padding:9px 18px;font-size:1.05rem}.lab>div{padding:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mt{margin-top:14px}
+.say{background:var(--bg);border-radius:8px;padding:11px 15px;margin-top:14px;font-weight:500}.say.good{background:#dcf1e3}.say.bad{background:#fbe3de}
+.small{font-size:.9rem;color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:.97rem}th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}thead th{background:var(--bg)}.scroll{overflow-x:auto;margin:14px 0}.scroll table{min-width:620px}
+.ck{border-top:1px solid var(--line);margin-top:30px;padding-top:6px}.q{margin:18px 0}.q>p{font-weight:700}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
+.opt{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;line-height:1.55;min-height:46px}.opt:hover:not(:disabled){border-color:var(--ink)}.opt.r{background:#dcf1e3;border-color:var(--ok);font-weight:700}.opt.w{background:#fbe3de;border-color:var(--O)}
+svg text{font-family:inherit}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;align-items:start}
+input[type=range]{width:100%;height:36px;accent-color:var(--brick)}select{min-height:44px;border:1.5px solid var(--ink);border-radius:8px;padding:6px 10px;background:#fff;max-width:100%}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;font-weight:700}.u{border:2px solid var(--ink);border-radius:8px;padding:5px 11px;background:#fff;line-height:1.5}.j{color:#fff;background:var(--O);padding:2px 7px;font-size:.88rem;line-height:1.5}
+.base{width:46px;height:46px;border-radius:8px;border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:1.15rem;background:#fff;padding:0}.bA{background:#cfe8c4}.bT{background:#ffd9a8}.bU{background:#ffc1ce}.bC{background:#bcdcf7}.bG{background:#e0ccf3}
+footer{max-width:1120px;margin:auto;padding:0 20px 40px;color:var(--sub);font-size:.9rem}
+@media(max-width:820px){.wrap{display:block;padding:0 12px 40px}nav{flex-direction:row;overflow-x:auto;top:0;z-index:5;background:var(--bg);margin:0 -12px 14px;padding:8px 12px;gap:6px}nav button{white-space:nowrap;border-left:0;border-bottom:3px solid var(--line);padding:7px 10px}html{scroll-padding-top:66px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{body{background:#fff;font-size:11.5pt;line-height:1.6}header{background:none;color:#000;padding:0 0 8px}header p{color:#000}.tools,nav,.lab,footer,.noprint,.opt+p,.say{display:none!important}.wrap{display:block;padding:0;max-width:none}section{border:0;padding:0;margin:0 0 14px}h2,h3{break-after:avoid}.q,tr{break-inside:avoid}.k.h{background:none;color:transparent!important;border-bottom:1px solid #000}.opts{counter-reset:o}.opt{border:0;padding:0 6px;min-height:0}.opt::before{counter-increment:o;content:"(" counter(o,upper-alpha) ") "}#modeTip{display:none}th{white-space:nowrap}.opt.r,.opt.w{background:none;font-weight:400}.scroll{overflow:visible}.scroll table{min-width:0}}
+</style>
+</head>
+<body>
+<header><div><h1>常見的有機化合物</h1><p>從早餐的澱粉、蛋和油，到細胞裡的 DNA，再到洗碗精，它們都是有機化合物。這份講義帶你看它們怎麼組成、怎麼檢驗、怎麼作用。</p>
+<div class="tools"><button class="btn" id="mode"></button><button class="btn" onclick="print()">列印講義</button></div><p class="small" style="color:#d5e1e4" id="modeTip"></p></div></header>
+<div class="wrap"><nav id="nav" aria-label="章節"></nav><main id="main"></main></div>
+<footer>內容範圍參考高一必修化學「常見的有機化合物」。模型與顏色為示意，反應與檢驗請依老師指導在實驗室進行。</footer>
+<script>
+const $ = id => document.getElementById(id), pick = a => a[Math.floor(Math.random() * a.length)];
+const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const KEY = 'organic_note_v1'; let S = { done: {}, best: 0, full: false };
+try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+/* {化學式} 自動加下標；[[重點]] 變成填空 */
+const fm = s => s.replace(/([A-Za-z\)\]])(\d+|n\b)/g, '$1<sub>$2</sub>');
+const tx = s => s.replace(/\{([^}]+)\}/g, (m, f) => fm(f)).replace(/\[\[(.+?)\]\]/g, (m, t) => `<button class="k" type="button">${t}</button>`);
+
+/* ========== 內容 ========== */
+const SEC = [
+  ['intro', '什麼是有機化合物', `
+<p>十九世紀以前，人們認為有機化合物只能由[[生物體]]製造。1828 年，德國化學家[[烏勒（維勒）]]加熱氰酸銨 {NH4OCN}，得到了尿液中才有的[[尿素]] {CO(NH2)2}，推翻了這個想法。</p>
+<h3>現在的定義</h3>
+<p>有機化合物是[[含碳]]的化合物。但下列含碳的物質習慣上仍歸為<b>無機物</b>：</p>
+<ul><li>碳的氧化物：[[一氧化碳 {CO}]]、[[二氧化碳 {CO2}]]</li><li>[[碳酸鹽]]與碳酸氫鹽：如 {CaCO3}、{NaHCO3}</li><li>氰化物、硫氰化物等：如 {KCN}、{KSCN}</li></ul>
+<h3>為什麼有機化合物這麼多？</h3>
+<ul><li>碳有 [[4]] 個價電子，可以形成 4 個共價鍵。</li><li>碳原子可以互相連接成長鏈、支鏈或[[環狀]]，也可以形成單鍵、雙鍵、參鍵。</li><li>分子式相同、結構不同的化合物，稱為[[同分異構物]]，它們的性質不同。</li></ul>
+<div class="lab"><h4>動手做：同樣的原子，不同的接法</h4><div id="iso"></div></div>
+<div class="lab"><h4>動手做：有機還是無機？</h4><div id="sort"></div></div>`],
+  ['sugar', '醣類', `
+<p>醣類由[[碳、氫、氧]]組成，許多醣類的分子式可以寫成 {C_m(H2O)_n}，所以又稱為[[碳水化合物]]。它是生物主要的能量來源。</p>
+<div class="scroll"><table><thead><tr><th>分類</th><th>例子</th><th>分子式</th><th>說明</th></tr></thead><tbody>
+<tr><th>單醣</th><td>葡萄糖、果糖、半乳糖</td><td>[[{C6H12O6}]]</td><td>三者互為[[同分異構物]]，無法再水解成更小的醣。</td></tr>
+<tr><th>雙醣</th><td>蔗糖、麥芽糖、乳糖</td><td>[[{C12H22O11}]]</td><td>兩個單醣脫去[[一分子水]]結合而成。</td></tr>
+<tr><th>多醣</th><td>澱粉、肝醣、纖維素</td><td>({C6H10O5})<sub>n</sub></td><td>許多[[葡萄糖]]聚合而成，是天然聚合物。</td></tr></tbody></table></div>
+<h3>三種雙醣的組成</h3>
+<ul><li>蔗糖 = 葡萄糖 + [[果糖]]</li><li>麥芽糖 = 葡萄糖 + [[葡萄糖]]</li><li>乳糖 = 葡萄糖 + [[半乳糖]]</li></ul>
+<div class="lab"><h4>動手做：脫水聚合機</h4><div id="poly"></div></div>
+<h3>澱粉與纖維素</h3>
+<p>兩者都由葡萄糖組成，但連接方式不同。人體有分解澱粉的酵素，但沒有分解[[纖維素]]的酵素，所以不能靠它取得熱量。它可以促進腸道蠕動。</p>
+<h3>檢驗</h3>
+<ul><li>澱粉遇到[[碘液]]，呈[[藍黑色]]。</li><li>葡萄糖和[[本氏液]]隔水加熱，產生[[紅色]]的氧化亞銅 {Cu2O} 沉澱。蔗糖沒有這個反應。</li></ul>`],
+  ['protein', '蛋白質', `
+<p>蛋白質含有碳、氫、氧、[[氮]]，有些還含有[[硫]]。它的基本單元是[[胺基酸]]，構成生物體的常見胺基酸約有 20 種。</p>
+<h3>胺基酸與肽鍵</h3>
+<ul><li>胺基酸同時有[[胺基]]（{−NH2}）和[[羧基]]（−COOH）。不同胺基酸的差別在側鏈 R。</li><li>一個胺基酸的羧基和另一個的胺基脫去[[水]]，形成[[肽鍵]]（−CO−NH−），也稱為醯胺鍵。</li><li>許多胺基酸這樣連接，就成為多肽，再摺疊成有特定形狀的蛋白質。</li></ul>
+<div class="lab"><h4>動手做：串一條肽鏈</h4><div id="pep"></div></div>
+<h3>蛋白質的變性</h3>
+<p>[[加熱]]、強酸、強鹼、酒精或[[重金屬離子]]會破壞蛋白質的立體形狀，使它失去原本的功能，稱為[[變性]]。變性時，胺基酸的排列順序通常[[沒有改變]]。</p>
+<ul><li>煮熟的蛋變成固體，冷卻後也不會恢復。</li><li>75% 酒精可以消毒，是因為它使細菌的蛋白質變性。</li><li>酵素大多是蛋白質，溫度太高就會失去催化能力。</li></ul>
+<h3>檢驗</h3><p>蛋白質遇到[[雙縮脲試劑]]（{NaOH} 與 {CuSO4} 溶液），呈[[紫色]]。</p>`],
+  ['lipid', '油脂', `
+<p>油脂由一分子的[[甘油（丙三醇）]]和三分子的[[脂肪酸]]脫去 [[3]] 分子水而形成，屬於[[酯類]]，又稱為三酸甘油酯。它不是聚合物。</p>
+<h3>脂肪與油</h3>
+<div class="scroll"><table><thead><tr><th></th><th>常溫狀態</th><th>脂肪酸</th><th>例子</th></tr></thead><tbody><tr><th>脂肪</th><td>[[固態]]</td><td>含較多[[飽和]]脂肪酸（碳鏈只有單鍵）</td><td>豬油、牛油、奶油</td></tr><tr><th>油</th><td>[[液態]]</td><td>含較多[[不飽和]]脂肪酸（碳鏈有雙鍵）</td><td>橄欖油、葵花油</td></tr></tbody></table></div>
+<p>也有例外：椰子油來自植物，但飽和脂肪酸很多；魚油來自動物，卻是液態。</p>
+<div class="lab"><h4>動手做：組一個油脂分子</h4><div id="fat"></div></div>
+<h3>性質</h3>
+<ul><li>密度比水[[小]]，[[不溶]]於水，可溶於正己烷等有機溶劑。</li><li>每公克放出的熱量約 [[9]] 大卡，醣類和蛋白質約 4 大卡。</li><li>不飽和脂肪酸加[[氫]]後雙鍵減少，熔點上升。部分氫化的過程會產生[[反式脂肪]]，攝取過多不利心血管健康。</li><li>油脂和氫氧化鈉溶液共熱，生成甘油和脂肪酸鈉，這個反應稱為[[皂化]]。</li></ul>`],
+  ['nucleic', '核酸', `
+<p>核酸儲存並傳遞遺傳訊息，含有碳、氫、氧、氮、[[磷]]。它的基本單元是[[核苷酸]]。</p>
+<h3>一個核苷酸有三部分</h3><p>[[磷酸]] ＋ [[五碳醣]] ＋ [[含氮鹼基]]。核苷酸一個接一個連成長鏈，所以核酸也是天然聚合物。</p>
+<div class="scroll"><table><thead><tr><th></th><th>DNA（去氧核糖核酸）</th><th>RNA（核糖核酸）</th></tr></thead><tbody><tr><th>五碳醣</th><td>[[去氧核糖]]</td><td>[[核糖]]</td></tr><tr><th>鹼基</th><td>A、C、G、[[T]]</td><td>A、C、G、[[U]]</td></tr><tr><th>結構</th><td>通常是[[雙股螺旋]]</td><td>通常是[[單股]]</td></tr><tr><th>功能</th><td>儲存遺傳訊息</td><td>參與蛋白質的合成</td></tr></tbody></table></div>
+<h3>鹼基配對</h3><p>DNA 的兩股靠鹼基之間的[[氫鍵]]結合。A 和 [[T]] 配對，有 2 個氫鍵；C 和 [[G]] 配對，有 3 個氫鍵。</p>
+<div class="lab"><h4>動手做：補上另一股</h4><div id="dna"></div></div>`],
+  ['soap', '界面活性劑', `
+<p>油和水不互溶。界面活性劑的分子一端是[[親水端]]，另一端是[[親油端（疏水端）]]，能把油汙帶進水中，也能降低水的[[表面張力]]。</p>
+<h3>肥皂與合成清潔劑</h3>
+<div class="scroll"><table><thead><tr><th></th><th>肥皂</th><th>合成清潔劑</th></tr></thead><tbody><tr><th>主要成分</th><td>[[脂肪酸鈉]]，如 {C17H35COONa}</td><td>如烷基苯磺酸鈉、烷基硫酸鈉</td></tr><tr><th>親水端</th><td>{−COO}<sup>−</sup></td><td>{−SO3}<sup>−</sup> 或 {−OSO3}<sup>−</sup></td></tr><tr><th>原料</th><td>[[油脂]]與氫氧化鈉</td><td>多由[[石油]]產品製造</td></tr><tr><th>在硬水中</th><td>與 [[Ca<sup>2+</sup>、Mg<sup>2+</sup>]] 形成沉澱（皂垢），去汙力下降</td><td>不易沉澱，[[仍可]]去汙</td></tr></tbody></table></div>
+<h3>去汙的過程</h3><p>親油端插入油汙，親水端朝向水，把油汙包成小球，稱為[[微胞]]。油汙就這樣分散在水中（[[乳化]]作用），被水沖走。</p>
+<div class="lab"><h4>動手做：洗掉一塊油汙</h4><div id="wash"></div></div>
+<h3>對環境的影響</h3><p>親油端是[[直鏈]]的清潔劑，容易被微生物分解，稱為軟性清潔劑。支鏈多的不易分解，稱為硬性清潔劑，會在水面留下泡沫。</p>`],
+  ['review', '檢驗台與總複習', `
+<div class="lab" style="margin-top:14px"><h4>動手做：檢驗台</h4><div id="test"></div></div>
+<h3>五大類比較</h3>
+<div class="scroll"><table><thead><tr><th></th><th>組成元素</th><th>基本單元</th><th>是聚合物嗎</th><th>檢驗</th></tr></thead><tbody>
+<tr><th>醣類（多醣）</th><td>C、H、O</td><td>[[葡萄糖]]</td><td>[[是]]</td><td>澱粉：碘液變藍黑色</td></tr>
+<tr><th>蛋白質</th><td>C、H、O、N（S）</td><td>[[胺基酸]]</td><td>[[是]]</td><td>雙縮脲試劑變紫色</td></tr>
+<tr><th>油脂</th><td>C、H、O</td><td>[[甘油與脂肪酸]]</td><td>[[不是]]</td><td>蘇丹四號把油層染紅</td></tr>
+<tr><th>核酸</th><td>C、H、O、N、P</td><td>[[核苷酸]]</td><td>[[是]]</td><td>—</td></tr>
+<tr><th>界面活性劑</th><td>依種類而異</td><td>—</td><td>不是</td><td>—</td></tr></tbody></table></div>
+<div class="noprint"><h3>總複習測驗</h3><div id="final"></div></div>`]
+];
+/* 檢核題：[章節, 題目, [正確, 錯, 錯, 錯], 說明] */
+const Q = [
+  ['intro', '下列哪一種物質是有機化合物？', ['{CH3COOH}（醋酸）', '{CO2}（二氧化碳）', '{CaCO3}（碳酸鈣）', '{KCN}（氰化鉀）'], '醋酸是有機酸。二氧化碳、碳酸鹽、氰化物雖然含碳，習慣上歸為無機物。'],
+  ['intro', '烏勒的實驗為什麼重要？', ['用無機物製造出有機物', '發現碳有四個價電子', '證明有機物都含有氧', '第一次分離出葡萄糖'], '他由氰酸銨得到尿素，證明有機物不一定要由生物體製造。'],
+  ['intro', '乙醇和甲醚的分子式都是 {C2H6O}，它們的關係是什麼？', ['同分異構物', '同素異形體', '同位素', '同一種物質'], '分子式相同、結構不同，稱為同分異構物，所以沸點等性質差很多。'],
+  ['sugar', '下列哪一組都是單醣？', ['葡萄糖、果糖', '蔗糖、果糖', '麥芽糖、乳糖', '澱粉、葡萄糖'], '蔗糖、麥芽糖、乳糖是雙醣，澱粉是多醣。'],
+  ['sugar', '兩分子葡萄糖結合成一分子麥芽糖時，同時產生什麼？', ['一分子水', '兩分子水', '一分子氧氣', '一分子二氧化碳'], '2{C6H12O6} → {C12H22O11} + {H2O}，是脫水反應。'],
+  ['sugar', '某溶液遇碘液變成藍黑色，它含有什麼？', ['澱粉', '葡萄糖', '蔗糖', '纖維素'], '澱粉遇碘液呈藍黑色，可以用來檢驗澱粉。'],
+  ['protein', '由 5 個胺基酸連成的一條鏈狀多肽，有幾個肽鍵？', ['4 個', '5 個', '6 個', '10 個'], '每兩個相鄰的胺基酸之間有 1 個肽鍵，所以是 5 − 1 = 4 個，同時脫去 4 分子水。'],
+  ['protein', '雞蛋煮熟後，蛋白質發生了什麼變化？', ['立體形狀改變，失去原本的功能', '分解成碳和水', '胺基酸種類改變', '變成醣類'], '這是變性。立體形狀改變，但胺基酸的排列順序通常沒有改變。'],
+  ['protein', '下列哪一種元素是蛋白質有、而醣類和油脂通常沒有的？', ['氮', '碳', '氫', '氧'], '胺基酸含有胺基，所以蛋白質一定含氮。'],
+  ['lipid', '一分子油脂由什麼組成？', ['一分子甘油和三分子脂肪酸', '三分子甘油和一分子脂肪酸', '許多葡萄糖', '許多胺基酸'], '甘油有三個羥基，可以和三分子脂肪酸結合，脫去三分子水。'],
+  ['lipid', '橄欖油在常溫下是液態，主要原因是什麼？', ['含較多不飽和脂肪酸', '含較多飽和脂肪酸', '含有大量的水', '分子量特別小'], '雙鍵使碳鏈彎曲，分子不容易緊密排列，所以熔點較低。'],
+  ['lipid', '關於油脂，下列敘述何者<u>錯誤</u>？', ['是一種天然聚合物', '密度比水小', '可溶於正己烷', '屬於酯類'], '油脂只由一分子甘油和三分子脂肪酸組成，不是由許多單體重複連接，所以不是聚合物。'],
+  ['nucleic', 'DNA 一股的鹼基是 A-C-G-T，另一股對應的是？', ['T-G-C-A', 'A-C-G-T', 'U-G-C-A', 'G-T-A-C'], 'A 配 T，C 配 G。U 只出現在 RNA。'],
+  ['nucleic', '核苷酸的組成<u>不包括</u>哪一項？', ['胺基酸', '磷酸', '五碳醣', '含氮鹼基'], '胺基酸是蛋白質的單元。核苷酸由磷酸、五碳醣、含氮鹼基組成。'],
+  ['nucleic', '某雙股 DNA 中，A 占全部鹼基的 30%，C 占多少？', ['20%', '30%', '40%', '70%'], 'A = T = 30%，剩下 40% 由 C 和 G 平分，所以 C 是 20%。'],
+  ['soap', '肥皂在硬水中去汙力變差，原因是什麼？', ['與鈣、鎂離子形成沉澱', '硬水的溫度比較低', '硬水含有較多的油', '肥皂變成了甘油'], '脂肪酸根與 Ca<sup>2+</sup>、Mg<sup>2+</sup> 形成不溶的皂垢，能去汙的肥皂就變少了。'],
+  ['soap', '微胞在水中包住油汙時，哪一端朝外？', ['親水端', '親油端', '兩端都朝外', '沒有固定方向'], '親油端插入油汙，親水端朝外與水接觸。'],
+  ['soap', '油脂和氫氧化鈉溶液共熱，會得到什麼？', ['脂肪酸鈉和甘油', '脂肪酸和水', '胺基酸和甘油', '葡萄糖和脂肪酸鈉'], '這是皂化反應，脂肪酸鈉就是肥皂的主要成分。'],
+  ['x', '下列哪一種<u>不是</u>聚合物？', ['油脂', '澱粉', '蛋白質', '核酸'], '澱粉、蛋白質、核酸分別由葡萄糖、胺基酸、核苷酸聚合而成。'],
+  ['x', '下列哪一組物質都含有氮？', ['蛋白質與核酸', '澱粉與油脂', '蔗糖與蛋白質', '油脂與核酸'], '蛋白質有胺基，核酸有含氮鹼基。醣類和油脂只含碳、氫、氧。'],
+  ['x', '一杯未知溶液：碘液不變色，和本氏液隔水加熱後產生紅色沉澱。它最可能含有什麼？', ['葡萄糖', '澱粉', '蔗糖', '蛋白質'], '碘液不變色表示沒有澱粉。和本氏液產生紅色沉澱，表示有葡萄糖這類還原糖。'],
+  ['x', '牛奶加入檸檬汁後出現凝塊，主要原因是什麼？', ['酸使蛋白質變性凝聚', '乳糖結晶析出', '脂肪變成肥皂', '鈣離子變成碳酸鈣'], '檸檬汁的酸會使牛奶中的蛋白質凝聚。'],
+  ['x', '10 個葡萄糖（分子量 180）連成一條直鏈，分子量是多少？', ['1638', '1800', '1620', '1782'], '脫去 9 分子水：180 × 10 − 18 × 9 = 1638。'],
+  ['x', '誤食重金屬鹽時，急救常建議先喝牛奶或蛋白，主要原因是什麼？', ['蛋白質會與重金屬離子結合', '牛奶可以中和重金屬', '脂肪可以溶解重金屬', '乳糖會把重金屬氧化'], '牛奶和蛋白中的蛋白質先與重金屬離子結合，減少對身體的傷害。實際中毒時應立即就醫。']
+];
+
+/* ========== 版面 ========== */
+$('main').innerHTML = SEC.map(([id, t, b], i) => `<section id="${id}" aria-labelledby="h-${id}"><h2 id="h-${id}">${i + 1}　${t}</h2>${tx(b.replace('{C_m(H2O)_n}', 'C<sub>m</sub>(H<sub>2</sub>O)<sub>n</sub>'))}${id === 'review' ? '' : `<div class="ck"><h3>隨堂檢核</h3><div id="ck-${id}"></div></div>`}</section>`).join('');
+$('nav').innerHTML = SEC.map(([id, t], i) => `<button data-s="${id}"><span>${i + 1} ${t}</span><i></i></button>`).join('');
+$('nav').onclick = e => { const b = e.target.closest('button'); if (b) $(b.dataset.s).scrollIntoView(); };
+const ticks = () => $('nav').querySelectorAll('button').forEach(b => b.querySelector('i').textContent = b.dataset.s === 'review' ? S.best ? S.best + ' 分' : '' : S.done[b.dataset.s] ? '✓' : '');
+ticks();
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $('nav').querySelectorAll('button').forEach(b => { const on = b.dataset.s === e.target.id; b.classList.toggle('on', on); if (on && innerWidth < 821) $('nav').scrollTo({ left: b.offsetLeft - 20 }); }); }), { rootMargin: '-20% 0px -70% 0px' });
+document.querySelectorAll('section').forEach(s => spy.observe(s));
+
+/* 填空 */
+function setK(b, show) { b.classList.toggle('h', !show); if (show) b.removeAttribute('aria-label'); else b.setAttribute('aria-label', '填空，點一下顯示答案'); }
+function setMode() { document.querySelectorAll('.k').forEach(b => setK(b, S.full)); $('mode').textContent = S.full ? '改成填空版' : '顯示全部答案'; $('mode').setAttribute('aria-pressed', S.full); $('modeTip').textContent = S.full ? '目前是教師版：重點全部顯示，列印時也會印出答案。' : '目前是填空版：先想一想，再點黃色空格看答案。列印時會留空白給學生填寫。'; }
+$('mode').onclick = () => { S.full = !S.full; save(); setMode(); };
+$('main').addEventListener('click', e => { const b = e.target.closest('.k'); if (b) setK(b, b.classList.contains('h')); });
+setMode();
+
+/* 題目元件 */
+function ask(box, qs, onEnd) {
+  let n = 0, ok = 0; box.innerHTML = '';
+  qs.forEach(([, q, o, w], i) => {
+    const d = document.createElement('div'); d.className = 'q'; d.innerHTML = `<p>${i + 1}. ${tx(q)}</p><div class="opts"></div>`;
+    const os = shuf(o.map((t, k) => [t, k === 0])), g = d.lastChild;
+    os.forEach(([t, r]) => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = tx(t); b.dataset.r = r ? 1 : 0; b.onclick = () => {
+      [...g.children].forEach(x => { x.disabled = true; if (x.dataset.r === '1') x.classList.add('r'); }); if (!r) b.classList.add('w'); n++; if (r) ok++;
+      const s = document.createElement('div'); s.className = 'say ' + (r ? 'good' : 'bad'); s.setAttribute('role', 'status'); s.innerHTML = `<b>${r ? '答對了。' : '再想想。'}</b>${tx(w)}`; d.append(s); if (n === qs.length) onEnd(ok);
+    }; g.append(b); }); box.append(d);
+  });
+}
+SEC.forEach(([id]) => { const b = $('ck-' + id); if (b) ask(b, Q.filter(q => q[0] === id), () => { S.done[id] = 1; save(); ticks(); }); });
+function finalQuiz() {
+  ask($('final'), shuf(Q).slice(0, 10), ok => { const sc = ok * 10; S.best = Math.max(S.best, sc); save(); ticks(); const d = document.createElement('div'); d.className = 'say ' + (sc >= 80 ? 'good' : ''); d.innerHTML = `<b>${sc} 分</b>（答對 ${ok} / 10 題）。${sc >= 80 ? '這一章的重點掌握得很好。' : '回頭看看答錯的章節，再試一次。'}<div class="mt"><button class="btn" onclick="finalQuiz();$('final').scrollIntoView()">換一組題目</button></div>`; $('final').append(d); d.scrollIntoView({ block: 'center' }); });
+}
+finalQuiz();
+
+/* ========== 分子圖 ========== */
+const COL = { C: ['#3a4145', '#fff'], O: ['#d23b2e', '#fff'], H: ['#fff', '#1d2a2f'], N: ['#2f62c9', '#fff'] };
+function mol(A, B, w, h, label) {
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:${w * 1.15}px;display:block;margin:auto" role="img" aria-label="${label}">${B.map(([a, b]) => `<path d="M${A[a][1]} ${A[a][2]}L${A[b][1]} ${A[b][2]}" stroke="#1d2a2f" stroke-width="5"/>`).join('')}${A.map(([e, x, y]) => `<circle cx="${x}" cy="${y}" r="${e === 'H' ? 15 : 21}" fill="${COL[e][0]}" stroke="#1d2a2f" stroke-width="2"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-weight="700" font-size="${e === 'H' ? 15 : 18}" fill="${COL[e][1]}">${e}</text>`).join('')}</svg>`;
+}
+/* 1 同分異構物 */
+const ISO = [
+  ['乙醇', '{CH3CH2OH}', [['C', 80, 100], ['C', 160, 100], ['O', 240, 100], ['H', 25, 100], ['H', 80, 40], ['H', 80, 160], ['H', 160, 40], ['H', 160, 160], ['H', 295, 100]], [[0, 1], [1, 2], [0, 3], [0, 4], [0, 5], [1, 6], [1, 7], [2, 8]], ['液體', '78 °C', '與水任意比例互溶', '酒類、消毒酒精']],
+  ['甲醚', '{CH3OCH3}', [['C', 80, 100], ['O', 160, 100], ['C', 240, 100], ['H', 25, 100], ['H', 80, 40], ['H', 80, 160], ['H', 240, 40], ['H', 240, 160], ['H', 295, 100]], [[0, 1], [1, 2], [0, 3], [0, 4], [0, 5], [2, 6], [2, 7], [2, 8]], ['氣體', '−24 °C', '部分溶於水', '噴霧罐的推進劑']]
+]; let isoI = 0;
+function drawIso() {
+  const [n, f, A, B, p] = ISO[isoI]; $('iso').innerHTML = `<div class="row">${ISO.map((x, i) => `<button class="btn" aria-pressed="${i === isoI}" onclick="isoI=${i};drawIso()">${x[0]}</button>`).join('')}</div><div class="two mt"><div>${mol(A, B, 320, 200, n + '的結構')}</div><table><tbody><tr><th>分子式</th><td>${fm('C2H6O')}</td></tr><tr><th>示性式</th><td>${tx(f)}</td></tr><tr><th>25 °C 的狀態</th><td>${p[0]}</td></tr><tr><th>沸點</th><td>${p[1]}</td></tr><tr><th>用途</th><td>${p[3]}</td></tr></tbody></table></div><div class="say">兩個分子都有 2 個 C、6 個 H、1 個 O。數一數每個碳，都有 4 條鍵。氧的位置不同，性質就完全不同。</div>`;
+}
+/* 1 有機無機 */
+const OR = [['葡萄糖 {C6H12O6}', 1, '醣類，是有機化合物'], ['甲烷 {CH4}', 1, '天然氣的主要成分'], ['尿素 {CO(NH2)2}', 1, '第一個由無機物製成的有機物'], ['酒精 {C2H5OH}', 1, '由醣類發酵可得'], ['醋酸 {CH3COOH}', 1, '食醋的主要酸性成分'], ['塑膠（聚乙烯）', 1, '由乙烯聚合而成'], ['二氧化碳 {CO2}', 0, '碳的氧化物，歸為無機物'], ['大理石 {CaCO3}', 0, '碳酸鹽，歸為無機物'], ['小蘇打 {NaHCO3}', 0, '碳酸氫鹽，歸為無機物'], ['氰化鉀 {KCN}', 0, '氰化物，歸為無機物'], ['鑽石 C', 0, '是碳元素，不是化合物'], ['食鹽 {NaCl}', 0, '不含碳']]; let os;
+function sortNew() { os = { d: shuf(OR), i: 0, ok: 0, m: '' }; drawSort(); }
+function sortGo(k) { const [n, a, w] = os.d[os.i++], r = a === k; if (r) os.ok++; os.m = `<div class="say ${r ? 'good' : 'bad'}" role="status"><b>${r ? '對。' : '不對。'}</b>${tx(n)}：${w}。</div>`; drawSort(); }
+function drawSort() { const e = os.i >= os.d.length; $('sort').innerHTML = `<p class="small">第 ${Math.min(os.i + 1, os.d.length)} / ${os.d.length} 個，答對 ${os.ok} 個</p><p style="font-size:1.5rem;font-weight:700;text-align:center">${e ? '全部分完了！' : tx(os.d[os.i][0])}</p><div class="row" style="justify-content:center">${e ? '<button class="btn" onclick="sortNew()">再玩一次</button>' : '<button class="btn" onclick="sortGo(1)">有機化合物</button><button class="btn" onclick="sortGo(0)">不是有機化合物</button>'}</div>${os.m}`; }
+/* 2 聚合 */
+let pn = 2;
+function drawPoly() {
+  $('poly').innerHTML = `<label>把 <b id="pnv"></b> 個葡萄糖接起來<input id="pr" type="range" min="1" max="12" value="${pn}"></label><div id="pout"></div>`; $('pr').oninput = e => { pn = +e.target.value; polyOut(); }; polyOut();
+}
+function polyOut() {
+  $('pnv').textContent = pn; const f = pn === 1 ? 'C6H12O6' : `C${6 * pn}H${10 * pn + 2}O${5 * pn + 1}`;
+  $('pout').innerHTML = `<div class="chain mt" role="img" aria-label="${pn} 個葡萄糖相連，脫去 ${pn - 1} 個水">${Array.from({ length: pn }, (_, i) => `${i ? '<span class="j">O</span>' : ''}<svg width="58" height="52" viewBox="0 0 58 52" aria-hidden="true"><path d="M15 4H43L56 26L43 48H15L2 26Z" fill="#ffe9a8" stroke="#1d2a2f" stroke-width="2.5"/><text x="29" y="31" text-anchor="middle" font-size="13" font-weight="700">葡</text></svg>`).join('')}</div>
+  <div class="row mt" style="gap:5px">${'<svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><path d="M12 2C7 10 4 13 4 17a8 8 0 0 0 16 0c0-4-3-7-8-15Z" fill="#8fd0ef" stroke="#1d2a2f" stroke-width="1.6"/></svg>'.repeat(pn - 1)}<b>${pn > 1 ? `脫去 ${pn - 1} 個水分子` : '還沒有連接'}</b></div>
+  <div class="scroll"><table style="min-width:0"><tbody><tr><th>分子式</th><td>${fm(f)}</td></tr><tr><th>分子量</th><td>180 × ${pn} − 18 × ${pn - 1} = <b>${180 * pn - 18 * (pn - 1)}</b></td></tr></tbody></table></div><div class="say">${pn === 1 ? '這是單醣。往右拉，接上下一個。' : pn === 2 ? '兩個葡萄糖相連，就是麥芽糖。' : '接上更多葡萄糖，就成為更長的鏈。澱粉由數百到數千個以上的葡萄糖組成，平均每個單元接近 ' + fm('C6H10O5') + '。'}</div>`;
+}
+/* 3 肽鏈 */
+const AA = [['甘胺酸', 'H'], ['丙胺酸', 'CH3'], ['絲胺酸', 'CH2OH'], ['半胱胺酸', 'CH2SH']]; let pc = [0, 1];
+function drawPep() {
+  const n = pc.length; $('pep').innerHTML = `<p>點選胺基酸，接到鏈的右端：</p><div class="row">${AA.map((a, i) => `<button class="btn" ${n >= 8 ? 'disabled' : ''} onclick="pc.push(${i});drawPep()">${a[0]}<span class="small">　R = ${fm(a[1])}</span></button>`).join('')}<button class="btn" ${n ? '' : 'disabled'} onclick="pc.pop();drawPep()">移除最後一個</button></div>
+  <div class="chain mt" style="font-size:1.02rem">${n ? pc.map((a, i) => `${i ? '<span class="j">−CO−NH−</span>' : `<span>${fm('H2N')}−</span>`}<span class="u">CH<span style="color:var(--N)">（${fm(AA[a][1])}）</span></span>`).join('') + '<span>−COOH</span>' : '<span class="small">鏈是空的</span>'}</div>
+  <div class="say" role="status">${n < 2 ? '至少接兩個胺基酸，才會有肽鍵。' : `${n} 個胺基酸，有 <b>${n - 1}</b> 個肽鍵（紅色），脫去 <b>${n - 1}</b> 分子水。${pc.includes(3) ? '半胱胺酸的側鏈含有硫。' : ''}`}</div><p class="small">排列順序不同，就是不同的肽。四種胺基酸排成 ${Math.max(n, 2)} 個長，就有 4<sup>${Math.max(n, 2)}</sup> = ${4 ** Math.max(n, 2)} 種。</p>`;
+}
+/* 4 油脂 */
+const FA = [['硬脂酸', 'C17H35COOH', []], ['油酸', 'C17H33COOH', [8]], ['亞麻油酸', 'C17H31COOH', [8, 11]]]; let fa = [0, 1, 2];
+function tail(k, y0) { let x = 188, y = y0, h = 0, o = `M${x} ${y}`, D = ''; for (let i = 1; i <= 17; i++) { const db = FA[k][2].includes(i), a = h + (db ? 0 : i % 2 ? -28 : 28), nx = x + 25 * Math.cos(a * Math.PI / 180), ny = y + 25 * Math.sin(a * Math.PI / 180); o += `L${nx.toFixed(1)} ${ny.toFixed(1)}`; if (db) { D += `<path d="M${x} ${y - 6}L${nx} ${ny - 6}" stroke="#d23b2e" stroke-width="5"/>`; h += 17; } x = nx; y = ny; } return `<path d="${o}" fill="none" stroke="#3a4145" stroke-width="4" stroke-linejoin="round"/>${D}`; }
+function drawFat() {
+  const db = fa.reduce((s, k) => s + FA[k][2].length, 0);
+  $('fat').innerHTML = `<div class="two">${[0, 1, 2].map(i => `<label>第 ${i + 1} 個脂肪酸<br><select onchange="fa[${i}]=+this.value;drawFat()">${FA.map((f, k) => `<option value="${k}" ${k === fa[i] ? 'selected' : ''}>${f[0]}（${f[2].length ? f[2].length + ' 個雙鍵' : '飽和'}）</option>`).join('')}</select></label>`).join('')}</div>
+  <svg class="mt" viewBox="0 0 640 380" style="width:100%;display:block" role="img" aria-label="油脂分子：甘油接上${fa.map(k => FA[k][0]).join('、')}，共 ${db} 個碳碳雙鍵"><rect x="14" y="30" width="62" height="250" rx="10" fill="#ffe9a8" stroke="#1d2a2f" stroke-width="2.5"/><text x="45" y="150" text-anchor="middle" font-weight="700" font-size="19">甘</text><text x="45" y="176" text-anchor="middle" font-weight="700" font-size="19">油</text>${fa.map((k, i) => { const y = 60 + i * 95; return `<path d="M76 ${y}H188" stroke="#1d2a2f" stroke-width="4"/><circle cx="106" cy="${y}" r="15" fill="#d23b2e"/><text x="106" y="${y + 6}" text-anchor="middle" fill="#fff" font-weight="700" font-size="16">O</text><path d="M146 ${y}v-28M153 ${y}v-28" stroke="#1d2a2f" stroke-width="3"/><circle cx="150" cy="${y - 34}" r="13" fill="#d23b2e"/><text x="150" y="${y - 29}" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">O</text><circle cx="150" cy="${y}" r="15" fill="#3a4145"/><text x="150" y="${y + 6}" text-anchor="middle" fill="#fff" font-weight="700" font-size="16">C</text>${tail(k, y)}`; }).join('')}</svg>
+  <div class="say" role="status">共有 <b>${db}</b> 個 C=C 雙鍵（紅線）。${db === 0 ? '碳鏈筆直，分子容易緊密排列，常溫下多為固態，像牛油。' : db < 3 ? '碳鏈開始彎曲，排列變得鬆散，熔點降低。' : '碳鏈彎曲多，不容易緊密排列，常溫下多為液態，像植物油。'}</div><p class="small">每個折點是一個碳原子，氫原子省略不畫。製作時脫去 3 分子水。</p>`;
+}
+/* 5 鹼基配對 */
+let dn; function dnaNew(r) { dn = { r, a: Array.from({ length: 7 }, () => pick('ATCG'.split(''))), b: [], m: '' }; drawDna(); }
+const pair = x => ({ A: dn.r ? 'U' : 'T', T: 'A', C: 'G', G: 'C' })[x];
+function dnaGo(x) { const t = dn.a[dn.b.length]; if (x === pair(t)) { dn.b.push(x); dn.m = ''; } else dn.m = `<div class="say bad" role="status">${t} 不和 ${x} 配對，再試試。</div>`; drawDna(); }
+function drawDna() {
+  const end = dn.b.length === 7, hb = dn.a.reduce((s, x) => s + ('CG'.includes(x) ? 3 : 2), 0), B = dn.r ? 'AUCG' : 'ATCG';
+  $('dna').innerHTML = `<div class="row"><button class="btn" aria-pressed="${!dn.r}" onclick="dnaNew(false)">合成 DNA</button><button class="btn" aria-pressed="${dn.r}" onclick="dnaNew(true)">合成 RNA</button></div>
+  <div class="mt" style="display:grid;grid-template-columns:repeat(7,minmax(0,46px));gap:4px 8px;justify-content:center">${dn.a.map(x => `<span class="base b${x}" style="width:100%">${x}</span>`).join('')}${dn.a.map((x, i) => `<span style="text-align:center;letter-spacing:-1px;white-space:nowrap;font-weight:900;color:var(--O);height:24px;line-height:24px" aria-hidden="true">${dn.b[i] ? '⋮'.repeat('CG'.includes(x) ? 3 : 2) : ''}</span>`).join('')}${dn.a.map((x, i) => `<span class="base ${dn.b[i] ? 'b' + dn.b[i] : ''}" style="width:100%;${i === dn.b.length ? 'border:3px dashed var(--brick)' : dn.b[i] ? '' : 'border-color:var(--line)'}">${dn.b[i] || ''}</span>`).join('')}</div>
+  ${end ? `<div class="say good" role="status">完成！${dn.r ? '用 DNA 當模板合成 RNA 時，A 對應的是 U，不是 T。' : `兩股之間共有 ${hb} 個氫鍵。C、G 越多，兩股越不容易分開。`}</div><button class="btn mt" onclick="dnaNew(${dn.r})">換一條</button>` : `<p class="mt">虛線格要放哪一個鹼基？</p><div class="row">${[...B].map(x => `<button class="base b${x}" onclick="dnaGo('${x}')">${x}</button>`).join('')}</div>${dn.m}`}`;
+}
+/* 6 去汙 */
+let ws = { s: 0, d: 0, h: 0 }; const WT = ['油汙附著在衣服上，水不能把它帶走。', '加入清潔劑，親油端插入油汙，親水端朝向水。', '油汙被包圍，離開衣服，形成微胞。', '微胞的外層親水，能分散在水中，隨水沖走。'];
+const surf = (x, y, a, c = '#2f62c9') => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0q5 -5 10 0t10 0t10 0" fill="none" stroke="#3a4145" stroke-width="3"/><circle r="7" fill="${c}" stroke="#1d2a2f" stroke-width="1.5"/></g>`;
+const mic = (x, y, r) => Array.from({ length: 12 }, (_, i) => { const a = i * 30, q = a * Math.PI / 180; return surf(x + (r + 20) * Math.cos(q), y + (r + 20) * Math.sin(q), a + 180); }).join('') + `<circle cx="${x}" cy="${y}" r="${r}" fill="#f2c200" stroke="#1d2a2f" stroke-width="2"/>`;
+function drawWash() {
+  const fail = ws.h && !ws.d && ws.s > 0, s = ws.s; let g = '';
+  if (fail) { g = `<path d="M240 262q60 -70 120 0Z" fill="#f2c200" stroke="#1d2a2f" stroke-width="2"/>` + [[90, 70], [200, 110], [420, 80], [510, 130], [320, 60]].map(([x, y]) => surf(x, y, 20) + surf(x, y + 18, -12) + `<circle cx="${x - 11}" cy="${y + 9}" r="11" fill="#fff" stroke="#1d2a2f" stroke-width="1.5"/><text x="${x - 11}" y="${y + 13}" text-anchor="middle" font-size="10" font-weight="700">Ca</text>`).join('') + [0, 1, 2].map(i => surf(255 + i * 45, 205 - (i === 1 ? 18 : 0), 90)).join(''); }
+  else if (s < 2) { g = `<path d="M240 262q60 -70 120 0Z" fill="#f2c200" stroke="#1d2a2f" stroke-width="2"/>` + (s ? [[236, 224, 40], [258, 200, 58], [284, 188, 78], [314, 188, 102], [342, 200, 122], [364, 224, 140]].map(a => surf(...a)).join('') + surf(100, 110, 30) + surf(480, 130, 200) : ''); }
+  else if (s === 2) g = mic(300, 150, 34); else g = mic(130, 120, 22) + mic(310, 90, 22) + mic(480, 140, 22);
+  $('wash').innerHTML = `<div class="row"><button class="btn" aria-pressed="${!ws.d}" onclick="ws.d=0;drawWash()">肥皂</button><button class="btn" aria-pressed="${!!ws.d}" onclick="ws.d=1;drawWash()">合成清潔劑</button><span style="width:10px"></span><button class="btn" aria-pressed="${!ws.h}" onclick="ws.h=0;drawWash()">軟水</button><button class="btn" aria-pressed="${!!ws.h}" onclick="ws.h=1;drawWash()">硬水</button></div>
+  <svg class="mt" viewBox="0 0 600 300" style="width:100%;display:block;border-radius:8px" role="img" aria-label="去汙過程示意圖"><rect width="600" height="300" fill="#d7eef7"/>${g}<path d="M0 262h600v38H0Z" fill="#c9b8a5"/><path d="M0 262h600" stroke="#1d2a2f" stroke-width="2"/><text x="14" y="287" font-weight="700" font-size="16">衣服</text></svg>
+  <div class="row mt"><button class="btn" ${s ? '' : 'disabled'} onclick="ws.s--;drawWash()">上一步</button><button class="btn" ${s < 3 ? '' : 'disabled'} onclick="ws.s++;drawWash()">下一步</button><span class="small">步驟 ${s + 1} / 4　藍點是親水端，黑色尾巴是親油端</span></div>
+  <div class="say ${fail ? 'bad' : s === 3 ? 'good' : ''}" role="status">${fail ? '硬水中的 Ca<sup>2+</sup>、Mg<sup>2+</sup> 和肥皂結合成皂垢沉澱，剩下的肥皂太少，油汙還在。換成合成清潔劑試試。' : WT[s] + (ws.h && ws.d && s ? '硬水中的離子不易使它沉澱，仍然可以去汙。' : '')}</div>`;
+}
+/* 7 檢驗台 */
+const SP = ['葡萄糖水', '蔗糖水', '澱粉液', '蛋白液', '沙拉油＋水'], RE = [['碘液', '#d9a441', { 2: ['#1c2340', '變成藍黑色，有澱粉'] }, '維持碘液的黃褐色'], ['本氏液（隔水加熱）', '#4a9fdc', { 0: ['#c0452b', '產生紅色的氧化亞銅沉澱，有還原糖'] }, '沒有產生紅色沉澱'], ['雙縮脲試劑', '#7db9e8', { 3: ['#8a4fb5', '變成紫色，有蛋白質'] }, '維持淡藍色'], ['蘇丹四號', '#eef3f4', { 4: ['#d23b2e', '上層的油被染成紅色，有油脂'] }, '沒有出現紅色油層']];
+let tb = { s: 0, r: 0, log: {} };
+function testGo() { tb.log[tb.s + '-' + tb.r] = 1; drawTest(); }
+function drawTest() {
+  const R = RE[tb.r], did = tb.log[tb.s + '-' + tb.r], hit = R[2][tb.s], oil = tb.s === 4, c = !did ? '#eef3f4' : hit && !oil ? hit[0] : R[1];
+  $('test').innerHTML = `<div class="two"><div><label>樣品<br><select onchange="tb.s=+this.value;drawTest()">${SP.map((x, i) => `<option value="${i}" ${i === tb.s ? 'selected' : ''}>${x}</option>`).join('')}</select></label><br><label style="display:inline-block;margin-top:12px">試劑<br><select onchange="tb.r=+this.value;drawTest()">${RE.map((x, i) => `<option value="${i}" ${i === tb.r ? 'selected' : ''}>${x[0]}</option>`).join('')}</select></label><br><button class="btn mt" onclick="testGo()" ${did ? 'disabled' : ''}>${did ? '已檢驗' : '滴入試劑'}</button><div class="say ${did && hit ? 'good' : ''}" role="status">${did ? hit ? hit[1] + '。' : R[3] + '。' : '先猜猜看會不會變色，再滴入試劑。'}</div></div>
+  <svg viewBox="0 0 160 260" style="height:250px;margin:auto;display:block" role="img" aria-label="試管"><path d="M48 20V200a32 32 0 0 0 64 0V20" fill="#fff"/><path d="M50 ${oil ? 125 : 95}V200a30 30 0 0 0 60 0V${oil ? 125 : 95}Z" fill="${c}"/>${oil ? `<rect x="50" y="90" width="60" height="35" fill="${did && hit ? hit[0] : '#f2d568'}"/>` : ''}<path d="M48 20V200a32 32 0 0 0 64 0V20M38 20H122" fill="none" stroke="#1d2a2f" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <div class="scroll"><table><thead><tr><th>紀錄表</th>${RE.map(r => `<th>${r[0]}</th>`).join('')}</tr></thead><tbody>${SP.map((s, i) => `<tr><th>${s}</th>${RE.map((r, j) => `<td>${tb.log[i + '-' + j] ? r[2][i] ? `<b style="color:${r[2][i][0]}">● 變色</b>` : '無' : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="small">完成 ${Object.keys(tb.log).length} / 20 格。哪一種試劑，只對哪一種物質有反應？</p>`;
+}
+drawIso(); sortNew(); drawPoly(); drawPep(); drawFat(); dnaNew(false); drawWash(); drawTest();
+
+</script>
+<p id="hits" style="text-align:center;color:#536c79">瀏覽次數：讀取中</p><script>fetch("/api/count?id=organic",{method:"POST",cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(c=>document.getElementById("hits").textContent="本檔瀏覽次數："+c.organic).catch(()=>document.getElementById("hits").textContent="瀏覽計數暫時無法使用")</script>
+</body>
+</html>
