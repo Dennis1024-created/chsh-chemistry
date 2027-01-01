@@ -207,7 +207,7 @@ async function downloadCertificate() {
   const a = document.createElement('a'), u = URL.createObjectURL(f); a.download = f.name; a.href = u; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
 }
 
-if (!S.name) { for (const k of ['chem_master_pop_v2', 'mole_master_pop_v1', 'atom_master_pop_v1', 'matter_master_pop_v1', 'organic_note_v1', 'redox_note_v1']) { try { const o = JSON.parse(localStorage.getItem(k) || '{}'); S.name = S.name || o.userName || o.name; } catch (e) {} } }
+if (!S.name) { for (const k of ['chem_master_pop_v2', 'mole_master_pop_v1', 'atom_master_pop_v1', 'matter_master_pop_v1', 'organic_note_v1', 'redox_note_v1', 'acidbase_note_v1']) { try { const o = JSON.parse(localStorage.getItem(k) || '{}'); S.name = S.name || o.userName || o.name; } catch (e) {} } }
 $('cname').value = S.name || ''; $('cname').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) saveName(); };
 certUI(); if (document.fonts) document.fonts.ready.then(drawCert);
 { const im = new Image(); im.onload = () => { art = im; drawCert(); }; im.src = ART; }
