@@ -400,7 +400,7 @@
       <div id="cert-locked-panel" class="pop-card rounded-3xl p-8 sm:p-12 text-center max-w-2xl mx-auto bg-white space-y-5 hidden">
         <div class="w-20 h-20 mx-auto rounded-2xl bg-pop-yellow border-4 border-pop-ink shadow-[4px_4px_0_#111111] flex items-center justify-center text-4xl">🔒</div>
         <h2 class="text-2xl sm:text-3xl font-black text-pop-ink">結業證書尚未解鎖！</h2>
-        <p class="text-slate-700 font-bold text-sm sm:text-base leading-relaxed">四個關卡的正確率都達到 80% 以上，就能領取校徽右上角（2/4）的拼圖證書。</p>
+        <p class="text-slate-700 font-bold text-sm sm:text-base leading-relaxed">四個關卡的正確率都達到 80% 以上，就能領取校徽第 2 片（2/6）的拼圖證書。</p>
         <div id="cert-locked-progress" class="flex justify-center gap-3 py-2 flex-wrap"></div>
         <div class="flex flex-wrap justify-center gap-3 pt-2">
           <button onclick="switchView('home')" class="pop-btn px-6 py-3 rounded-xl bg-pop-pink text-white font-black text-sm">前往闖關大廳 →</button>
@@ -413,18 +413,11 @@
           <button onclick="setCertPreview(false)" class="pop-btn px-3.5 py-1.5 rounded-xl bg-white text-pop-ink text-xs font-black">返回解鎖進度</button>
         </div>
         <div class="pop-card rounded-2xl p-5 bg-white flex flex-col sm:flex-row sm:items-center gap-5">
-          <div class="relative w-40 aspect-[200/144] shrink-0 rounded-xl border-[3px] border-pop-ink shadow-[3px_3px_0_#111111] bg-slate-100 overflow-hidden select-none" aria-hidden="true">
-            <div class="absolute top-0 left-1/2 w-1/2 h-1/2 bg-pop-yellow"></div>
-            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[108px] h-[108px] rounded-full overflow-hidden"><img data-logo alt="" class="w-full h-full object-cover scale-[1.09] opacity-30"></div>
-            <div class="absolute top-0 left-1/2 w-1/2 h-1/2 overflow-hidden"><div class="absolute left-0 top-full -translate-x-1/2 -translate-y-1/2 w-[108px] h-[108px] rounded-full overflow-hidden"><img data-logo alt="" class="w-full h-full object-cover scale-[1.09]"></div></div>
-            <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 border-l-2 border-dashed border-pop-pink"></div>
-            <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 border-t-2 border-dashed border-pop-pink"></div>
-            <span class="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-pop-pink border border-pop-ink text-[10px] font-black text-white leading-none">2/4</span>
-          </div>
+          <div class="relative shrink-0 rounded-full border-4 border-pop-ink bg-white overflow-hidden" style="width:132px;height:132px" aria-hidden="true"><img data-logo alt="" class="w-full h-full object-cover scale-[1.09]" style="opacity:.2"><div class="absolute inset-0" style="-webkit-mask-image:conic-gradient(from 60deg,#000 60deg,transparent 0);mask-image:conic-gradient(from 60deg,#000 60deg,transparent 0)"><img data-logo alt="" class="w-full h-full object-cover scale-[1.09]"></div></div>
           <div class="space-y-3 w-full">
             <div>
-              <h3 class="text-lg font-black text-pop-ink">彰化高中校徽・右上角（2/4）</h3>
-              <p class="text-xs font-bold text-slate-600 leading-relaxed">放在「化學式全制霸」證書（1/4）的右邊，校徽上半部就拼起來了。</p>
+              <h3 class="text-lg font-black text-pop-ink">彰化高中校徽・第 2 片（2/6）</h3>
+              <p class="text-xs font-bold text-slate-600 leading-relaxed">校徽分成 6 個扇形，每完成一份教材就得到一片。集滿 6 片，可以在高一新生專區合成完整校徽。</p>
             </div>
             <div class="flex gap-2 max-w-md">
               <input id="cert-name-input" type="text" maxlength="20" placeholder="證書上的姓名" aria-label="證書上的姓名" class="w-full px-3.5 py-2.5 rounded-xl bg-white border-[3px] border-pop-ink text-pop-ink font-bold text-sm focus:outline-none">
@@ -875,7 +868,7 @@ function showResult() {
 }
 const retryCurrentStage = () => startStage(qz.id), exitQuiz = () => switchView('home');
 
-/* ============ 證書：校徽右上角 2/4 ============ */
+/* ============ 證書：校徽第 2 片 2/6 ============ */
 let logo = null;
 function setCertPreview(v) { playSound('click'); certPreview = v; renderCertificateView(); }
 function renderCertificateView() {
@@ -908,35 +901,44 @@ function updateCertName() { appState.userName = $('cert-name-input').value.trim(
     }
 
 
-function drawCertificate() {
-  const cv = $('cert-canvas'), c = cv.getContext('2d'), W = 1400, H = 1000, K = '#111111', all = isAllStagesPassed(), X = 684;
-  const font = (w, s) => c.font = `${w} ${s}px "Noto Sans TC", sans-serif`, box = (x, y, w, h, f, lw, sh = 0) => { if (sh) { c.fillStyle = K; c.fillRect(x + sh, y + sh, w, h); } c.fillStyle = f; c.fillRect(x, y, w, h); c.lineWidth = lw; c.strokeStyle = K; c.strokeRect(x, y, w, h); };
-  c.setLineDash([]); c.textAlign = 'left'; c.textBaseline = 'alphabetic';
-  c.fillStyle = '#FFE600'; c.fillRect(0, 0, W, H);
-  /* 網點接續左邊那張（1/4）的位置 */
-  c.fillStyle = 'rgba(255, 42, 133, 0.22)';
-  for (let y = 14; y < H; y += 24) for (let x = 26 + 24 * 57 - W; x < W + 4; x += 24) { c.beginPath(); c.arc(x, y, 3.6, 0, 7); c.fill(); }
-  if (logo) { const R = 650, s = R * 2 / .92; c.save(); c.beginPath(); c.moveTo(0, H); c.arc(0, H, R, -Math.PI / 2, 0); c.closePath(); c.clip(); c.drawImage(logo, -s / 2, H - s / 2, s, s); c.restore(); }
-  c.fillStyle = '#00D4FF'; c.fillRect(0, 0, W - 220, 26); c.fillStyle = '#FF2A85'; c.fillRect(W - 220, 0, 220, 26); c.fillStyle = '#A3E635'; c.fillRect(W - 26, 26, 26, H - 26);
-  c.strokeStyle = K; c.lineWidth = 8; c.beginPath(); c.moveTo(0, 26); c.lineTo(W - 26, 26); c.lineTo(W - 26, H); c.stroke();
-  box(X + 218, 52, 440, 48, '#FF2A85', 5, 6); c.fillStyle = '#fff'; font(900, 22); c.fillText('🧩 CHSH 校徽拼圖｜2/4 右上角（莫耳篇）', X + 232, 84);
-  box(X, 122, 658, 108, '#fff', 6, 7); c.fillStyle = K; font(900, 46); c.fillText('莫耳與化學計量・結業證書', X + 30, 193, 600);
-  box(X, 256, 658, 268, '#fff', 6, 7); c.fillStyle = K; font(900, 22); c.fillText('茲 證 明 實 驗 員', X + 28, 298);
-  box(X + 26, 314, 604, 76, '#FFE600', 4); c.fillStyle = K; font(900, 48); c.fillText(appState.userName || '彰中化學探索者', X + 44, 369, 568);
-  const avg = all ? getAverageAccuracy() : 92; c.fillStyle = K; font(700, 20);
-  c.fillText('完成莫耳換算、反應式平衡、限量試劑與產率四階段挑戰，', X + 28, 428, 600); c.fillText(`總平均正確率達 ${avg}%，特授予榮譽稱號：`, X + 28, 460);
-  box(X + 28, 474, 280, 38, '#FF2A85', 3.5); c.fillStyle = '#fff'; font(900, 22); c.fillText(`⚡ ${avg >= 96 ? '莫耳大宗師' : avg >= 90 ? '計量煉金術士' : avg >= 85 ? '換算大師' : '莫耳探索先鋒'} ⚡`, X + 46, 500);
-  STAGES.forEach((s, i) => { const x = X + i % 2 * 338, y = 554 + (i >> 1) * 106; box(x, y, 320, 88, '#fff', 4.5, 5); c.beginPath(); c.arc(x + 44, y + 44, 28, 0, 7); c.fillStyle = s.color; c.fill(); c.lineWidth = 4; c.stroke(); c.fillStyle = K; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '28px sans-serif'; c.fillText(s.badgeIcon, x + 44, y + 46); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; font(900, 20); c.fillText(s.badgeName, x + 84, y + 40); c.fillStyle = '#D6126A'; font(900, 17); c.fillText(`${s.shortName}・${all ? appState.progress[s.id].bestScore : 95}%`, x + 84, y + 68); });
-  const d = new Date(); box(X, 792, 470, 146, '#fff', 5); c.fillStyle = K; font(900, 20);
-  c.fillText(`頒發日期：${all && appState.completedDate || `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日`}`, X + 22, 838); c.fillText('認證單位：化學式全制霸 POP LAB', X + 22, 876); c.fillStyle = '#D9231E'; font(900, 18); c.fillText('校徽拼圖：CHSH 2×2 右上角 (2/4)', X + 22, 914);
-  drawStarburst(c, X + 566, 862, 14, 78, 58, '#D9231E', K, 5); c.save(); c.translate(X + 566, 862); c.rotate(-.14); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#FFE600'; font(900, 23); c.fillText('化學認證', 0, -12); c.fillStyle = '#fff'; font(900, 24); c.fillText('PASS!', 0, 18); c.restore();
-  if (!all) { c.save(); c.translate(W / 2, H / 2); c.rotate(-.2); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(200, 30, 30, 0.38)'; font(900, 250); c.fillText('預覽樣張', 0, 0); c.restore(); }
-  /* 拼接對齊線：左側與下側 */
-  c.strokeStyle = '#FF2A85'; c.lineWidth = 4; c.setLineDash([16, 12]); c.beginPath(); c.moveTo(3, 30); c.lineTo(3, H); c.moveTo(0, H - 3); c.lineTo(W - 30, H - 3); c.stroke(); c.setLineDash([]);
-  [[18, 44, '✂ 左側拼接邊'], [W - 216, H - 44, '✂ 下側拼接邊']].forEach(([x, y, t]) => { c.fillStyle = 'rgba(17,17,17,.78)'; c.fillRect(x, y, 150, 30); c.fillStyle = '#FFE600'; font(900, 15); c.textAlign = 'center'; c.fillText(t, x + 75, y + 21); c.textAlign = 'left'; });
+/* 校徽六等分：第 k 片從 12 點鐘方向順時針，每片 60 度 */
+const PIECE = { k: 2, part: '莫耳篇', title: '莫耳與化學計量・結業證書', done: '完成莫耳換算、反應式平衡、限量試劑與產率四階段挑戰，', honor: ['莫耳大宗師', '計量煉金術士', '換算大師', '莫耳探索先鋒'] };
+function drawWedge(c, im, cx, cy, R, k, lw) {
+  const a = (k - 1) * Math.PI / 3 - Math.PI / 2, b = a + Math.PI / 3, path = (x, y) => { c.beginPath(); c.moveTo(x, y); c.arc(x, y, R, a, b); c.closePath(); };
+  c.fillStyle = '#111111'; path(cx + 12, cy + 12); c.fill(); c.save(); path(cx, cy); c.clip(); c.fillStyle = '#fff'; c.fill(); if (im) { const s = R * 2 / .92; c.drawImage(im, cx - s / 2, cy - s / 2, s, s); } c.restore();
+  c.strokeStyle = '#111111'; c.lineWidth = lw; c.lineJoin = 'round'; path(cx, cy); c.stroke();
 }
+function drawPiece(c, im) {
+  const k = PIECE.k, R = 590, a = (k - 1) * Math.PI / 3 - Math.PI / 2, P = [[0, 0]]; for (let i = 0; i <= 20; i++) P.push([R * Math.cos(a + i * Math.PI / 60), R * Math.sin(a + i * Math.PI / 60)]);
+  const xs = P.map(p => p[0]), ys = P.map(p => p[1]), X0 = Math.min(...xs), X1 = Math.max(...xs), Y0 = Math.min(...ys), Y1 = Math.max(...ys);
+  drawWedge(c, im, 1050 - (X0 + X1) / 2, 410 - (Y0 + Y1) / 2, R, k, 9);
+  /* 右下角：這一片在校徽中的位置 */
+  const x = 1270, y = 862, r = 74; c.fillStyle = '#111111'; c.beginPath(); c.arc(x + 6, y + 6, r, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+  const part = (al, clip) => { c.save(); c.beginPath(); if (clip) { c.moveTo(x, y); c.arc(x, y, r, a, a + Math.PI / 3); c.closePath(); } else c.arc(x, y, r, 0, 7); c.clip(); c.globalAlpha = al; const s = r * 2 / .92; if (im) c.drawImage(im, x - s / 2, y - s / 2, s, s); c.restore(); };
+  part(.16); part(1, true); c.strokeStyle = '#111111'; c.lineWidth = 5; c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); c.lineWidth = 2; for (let i = 0; i < 6; i++) { const t = i * Math.PI / 3 - Math.PI / 2; c.beginPath(); c.moveTo(x, y); c.lineTo(x + r * Math.cos(t), y + r * Math.sin(t)); c.stroke(); }
+  c.fillStyle = '#111111'; c.textAlign = 'right'; c.font = '900 46px "Noto Sans TC", sans-serif'; c.fillText(`${k} / 6`, x - r - 22, y + 4); c.font = '900 20px "Noto Sans TC", sans-serif'; c.fillText('校徽拼圖', x - r - 22, y + 36); c.textAlign = 'left';
+}
+function drawCertificate6(im) {
+  const c = document.getElementById('cert-canvas').getContext('2d'), W = 1400, H = 1000, K = '#111111', all = isAllStagesPassed(), X = 58;
+  const font = (w, s) => c.font = `${w} ${s}px "Noto Sans TC", sans-serif`, box = (x, y, w, h, f, lw, sh = 0) => { if (sh) { c.fillStyle = K; c.fillRect(x + sh, y + sh, w, h); } c.fillStyle = f; c.fillRect(x, y, w, h); c.lineWidth = lw; c.strokeStyle = K; c.lineJoin = 'miter'; c.strokeRect(x, y, w, h); };
+  c.setLineDash([]); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.globalAlpha = 1; c.fillStyle = '#FFE600'; c.fillRect(0, 0, W, H); c.fillStyle = 'rgba(255, 42, 133, 0.22)';
+  for (let y = 16; y < H; y += 24) for (let x = 26; x < W; x += 24) { c.beginPath(); c.arc(x, y, 3.6, 0, 7); c.fill(); }
+  [['#FF8A00', 0, 0, 26, H], ['#A3E635', W - 26, 0, 26, H], ['#00D4FF', 0, 0, W, 26], ['#FF2A85', 0, H - 26, W, 26]].forEach(a => { c.fillStyle = a[0]; c.fillRect(...a.slice(1)); });
+  c.strokeStyle = K; c.lineWidth = 8; c.strokeRect(26, 26, W - 52, H - 52); drawPiece(c, im);
+  box(X, 58, 440, 48, '#FF2A85', 5, 6); c.fillStyle = '#fff'; font(900, 22); c.fillText(`🧩 CHSH 校徽拼圖｜${PIECE.k}/6（${PIECE.part}）`, X + 14, 90);
+  box(X, 128, 658, 108, '#fff', 6, 7); c.fillStyle = K; font(900, 46); c.fillText(PIECE.title, X + 30, 199, 600);
+  box(X, 262, 658, 268, '#fff', 6, 7); c.fillStyle = K; font(900, 22); c.fillText('茲 證 明 實 驗 員', X + 28, 304);
+  box(X + 26, 320, 604, 76, '#FFE600', 4); c.fillStyle = K; font(900, 48); c.fillText(appState.userName || '彰中化學探索者', X + 44, 375, 568);
+  const avg = all ? getAverageAccuracy() : 92; c.fillStyle = K; font(700, 20); c.fillText(PIECE.done, X + 28, 434, 600); c.fillText(`總平均正確率達 ${avg}%，特授予榮譽稱號：`, X + 28, 466);
+  box(X + 28, 480, 280, 38, '#FF2A85', 3.5); c.fillStyle = '#fff'; font(900, 22); c.fillText(`⚡ ${PIECE.honor[avg >= 96 ? 0 : avg >= 90 ? 1 : avg >= 85 ? 2 : 3]} ⚡`, X + 46, 506);
+  STAGES.forEach((s, i) => { const x = X + i % 2 * 338, y = 560 + (i >> 1) * 106; box(x, y, 320, 88, '#fff', 4.5, 5); c.beginPath(); c.arc(x + 44, y + 44, 28, 0, 7); c.fillStyle = s.color; c.fill(); c.lineWidth = 4; c.stroke(); c.fillStyle = K; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '28px sans-serif'; c.fillText(s.badgeIcon, x + 44, y + 46); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; font(900, 20); c.fillText(s.badgeName, x + 84, y + 40); c.fillStyle = '#D6126A'; font(900, 17); c.fillText(`${s.shortName}・${all ? appState.progress[s.id].bestScore : 95}%`, x + 84, y + 68); });
+  const d = new Date(); box(X, 798, 470, 136, '#fff', 5); c.fillStyle = K; font(900, 20); c.fillText(`頒發日期：${all && appState.completedDate || `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日`}`, X + 22, 842); c.fillText('認證單位：彰中化學 POP LAB', X + 22, 877); c.fillStyle = '#D9231E'; font(900, 18); c.fillText(`集滿 6 片，合成完整校徽（第 ${PIECE.k} 片）`, X + 22, 912);
+  drawStarburst(c, X + 566, 864, 14, 74, 55, '#D9231E', K, 5); c.save(); c.translate(X + 566, 864); c.rotate(-.14); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#FFE600'; font(900, 22); c.fillText('化學認證', 0, -12); c.fillStyle = '#fff'; font(900, 23); c.fillText('PASS!', 0, 17); c.restore();
+  if (!all) { c.save(); c.translate(W / 2, H / 2); c.rotate(-.2); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(200, 30, 30, 0.38)'; font(900, 250); c.fillText('預覽樣張', 0, 0); c.restore(); }
+}
+function drawCertificate() { drawCertificate6(logo); }
 function openCertSave() { playSound('click'); drawCertificate(); $('cert-save-img').src = $('cert-canvas').toDataURL('image/png'); $('cert-save-btn').textContent = canShareCert() ? '儲存／分享' : '直接下載'; $('cert-save').classList.remove('hidden'); }
-const certName = () => `莫耳全制霸_彰中校徽拼圖2of4_${(appState.userName || '學員').replace(/[\\/:*?"<>|]/g, '')}.png`;
+const certName = () => `莫耳全制霸_彰中校徽拼圖2of6_${(appState.userName || '學員').replace(/[\\/:*?"<>|]/g, '')}.png`;
 /* 手機：叫出系統的分享選單，可存到相簿；不支援時改為下載 */
 function certFile() {
   const c = document.getElementById('cert-canvas'), b = atob(c.toDataURL('image/png').split(',')[1]), u = new Uint8Array(b.length);
